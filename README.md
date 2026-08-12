@@ -48,7 +48,12 @@ No database table is created, no external dependency, no core override.
 
 ## Install
 
-Download the [latest release](../../releases) zip, then *Modules → Upload a module*.
+Download `mailtexteditor-x.y.z.zip` from the [latest release](../../releases), then
+*Modules → Upload a module*.
+
+> ⚠️ Use the attached `mailtexteditor-x.y.z.zip`, **not** GitHub's automatic
+> "Source code (zip)": the latter unpacks to a folder named after the repository, and
+> PrestaShop derives the module class from the folder name — so it would not load.
 
 Or clone it — **note the target folder**: PrestaShop derives the module class from its folder
 name, so it must be `mailtexteditor`, not the repository name.
