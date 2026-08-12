@@ -27,6 +27,8 @@ if (!defined('_PS_VERSION_')) {
  * belong to one email, shows every language side by side, writes the result
  * back to the translation catalogue and regenerates the mail files.
  */
+require_once __DIR__ . '/classes/MailtexteditorSwitch.php';
+
 class Mailtexteditor extends Module
 {
     const CONTROLLER = 'AdminMailtexteditor';
@@ -50,7 +52,35 @@ class Mailtexteditor extends Module
 
     public function install()
     {
-        return parent::install() && $this->installTab();
+        return parent::install()
+            && $this->installTab()
+            && $this->registerHook('actionEmailSendBefore');
+    }
+
+    /**
+     * Stops an email the merchant switched off.
+     *
+     * Mail::Send reduces every hook return value and aborts as soon as one is
+     * false, so returning false here is what actually prevents the send. It is
+     * the only lever that covers every template: most of them have no native
+     * on/off setting at all.
+     *
+     * Anything other than an explicit false lets the mail through, which is
+     * why the default return is true rather than null.
+     *
+     * @param array $params
+     *
+     * @return bool
+     */
+    public function hookActionEmailSendBefore(array $params)
+    {
+        if (empty($params['template'])) {
+            return true;
+        }
+
+        $switch = new MailtexteditorSwitch();
+
+        return !$switch->isBlocked((string) $params['template']);
     }
 
     public function uninstall()

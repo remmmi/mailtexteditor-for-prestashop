@@ -23,6 +23,7 @@ require_once _PS_MODULE_DIR_ . 'mailtexteditor/classes/MailtexteditorCatalog.php
 require_once _PS_MODULE_DIR_ . 'mailtexteditor/classes/MailtexteditorWriter.php';
 require_once _PS_MODULE_DIR_ . 'mailtexteditor/classes/MailtexteditorGenerator.php';
 require_once _PS_MODULE_DIR_ . 'mailtexteditor/classes/MailtexteditorDocument.php';
+require_once _PS_MODULE_DIR_ . 'mailtexteditor/classes/MailtexteditorSwitch.php';
 
 /**
  * One screen: pick an email, edit its subject and body in every language, save.
@@ -40,6 +41,9 @@ class AdminMailtexteditorController extends ModuleAdminController
     /** @var MailtexteditorGenerator */
     private $generator;
 
+    /** @var MailtexteditorSwitch */
+    private $switch;
+
     public function __construct()
     {
         $this->bootstrap = true;
@@ -47,6 +51,7 @@ class AdminMailtexteditorController extends ModuleAdminController
 
         $this->catalog = new MailtexteditorCatalog();
         $this->generator = new MailtexteditorGenerator();
+        $this->switch = new MailtexteditorSwitch();
     }
 
     public function initContent()
@@ -76,6 +81,8 @@ class AdminMailtexteditorController extends ModuleAdminController
             'mte_subject' => $template ? $this->catalog->getSubject($template, $languages) : null,
             'mte_strings' => $strings,
             'mte_documents' => $this->composeDocuments($strings, $languages),
+            'mte_blocked' => $template ? $this->switch->isBlocked($template) : false,
+            'mte_native' => $template ? $this->switch->getNativeSettings($template) : null,
             'mte_legend' => $this->buildLegend($strings),
             'mte_marker' => MailtexteditorDocument::MARKER,
             'mte_generated' => $template ? $this->generator->getGeneratedTimes($template, $languages) : [],
@@ -102,6 +109,8 @@ class AdminMailtexteditorController extends ModuleAdminController
 
             return false;
         }
+
+        $this->handleSwitch($template);
 
         $languages = $this->getEditableLanguages();
         $writer = new MailtexteditorWriter();
@@ -154,6 +163,35 @@ class AdminMailtexteditorController extends ModuleAdminController
         );
 
         return true;
+    }
+
+    /**
+     * Applies the on/off switch, and mirrors it into PrestaShop's own settings
+     * only when the merchant ticked the box asking for it.
+     */
+    private function handleSwitch($template)
+    {
+        $blocked = (bool) Tools::getValue('mte_blocked');
+        $was = $this->switch->isBlocked($template);
+
+        if ($blocked !== $was) {
+            $this->switch->setBlocked($template, $blocked);
+            $this->confirmations[] = $blocked
+                ? $this->l('Sending disabled for this email.')
+                : $this->l('Sending enabled for this email.');
+        }
+
+        if (!Tools::getValue('mte_apply_native')) {
+            return;
+        }
+
+        $changed = $this->switch->applyToNative($template, $blocked);
+        if ($changed > 0) {
+            $this->confirmations[] = sprintf(
+                $this->l('%d native setting(s) updated accordingly.'),
+                $changed
+            );
+        }
     }
 
     /**

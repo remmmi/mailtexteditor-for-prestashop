@@ -20,6 +20,8 @@ document per language, and puts a live preview next to them.
   templates — the screen says so before you edit it.
 - **Placeholder guard**: a save that drops a `{variable}`, a `[1]…[/1]` pair or a `%s` is
   refused, naming what went missing.
+- **Switch an email off**, whatever triggers it, and see what PrestaShop's own settings say
+  about it.
 
 ## The document format
 
@@ -36,6 +38,25 @@ silently shifting every following segment into the wrong string.
 
 `§` was picked after checking it appears in none of the shipped mail strings, unlike `[1]`,
 `{var}` or `%s`, which are all meaningful tokens.
+
+## Switching an email off
+
+A checkbox stops an email from being sent at all. It works through the
+`actionEmailSendBefore` hook, which aborts `Mail::Send` when a module returns false — the only
+lever that covers *every* template, since most of them (`order_conf`, `password`,
+`in_transit`…) have no native on/off setting.
+
+Next to it, the screen mirrors what PrestaShop's own settings say, because the mapping is
+rarely one to one:
+
+- `shipped` is typically sent by **three** order statuses, each with its own `send_email` flag;
+- `account` maps to a single key, `PS_CUSTOMER_CREATION_EMAIL`;
+- `order_conf` maps to nothing at all.
+
+When those settings disagree — one status sending, another not — the screen says so and does
+**not** decide for you. Ticking *"Also apply to these native settings"* aligns them all, which
+is offered explicitly rather than done silently: flattening three statuses into one checkbox
+would erase a distinction the merchant may have made on purpose.
 
 ## Requirements
 

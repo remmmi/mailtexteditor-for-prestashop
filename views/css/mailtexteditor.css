@@ -49,3 +49,18 @@
 .mte__doc.is-located { border-color: #b89968; box-shadow: 0 0 0 3px rgba(184,153,104,.25); transition: box-shadow .2s ease; }
 .mte__doc::selection { background: #b89968; color: #fff; }
 .mte__frame { cursor: pointer; }
+.mte__switch { margin: 15px 20px 0; padding: 12px 14px; border: 1px solid #e0e0e0; border-radius: 4px; background: #fafafa; }
+.mte__switch--off { border-color: #e0b4b4; background: #fdf6f6; }
+.mte__switch-main { font-size: 14px; cursor: pointer; margin: 0; }
+.mte__switch-main input { margin-right: 8px; }
+.mte__switch-help { color: #777; font-size: 12px; margin: 4px 0 0 22px; }
+.mte__native { margin: 10px 0 0 22px; padding-top: 8px; border-top: 1px dashed #ddd; font-size: 12px; }
+.mte__native-title { color: #555; font-weight: 600; }
+.mte__native ul { list-style: none; margin: 6px 0; padding: 0; }
+.mte__native li { padding: 1px 0; color: #555; }
+.mte__dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5cb85c; margin-right: 6px; }
+.mte__dot--off { background: #c9302c; }
+.mte__native-warn { color: #8a6d3b; background: #fcf8e3; border-radius: 3px; padding: 6px 8px; margin: 6px 0; }
+.mte__native-apply { font-weight: 400; color: #444; cursor: pointer; }
+.mte__native-apply input { margin-right: 6px; }
+.mte__native-none { margin: 8px 0 0 22px; font-size: 12px; color: #888; font-style: italic; }

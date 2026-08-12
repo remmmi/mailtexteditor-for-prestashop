@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-08-12
+
+### Added
+
+- Switch to stop an email from being sent, through the `actionEmailSendBefore` hook — it
+  covers every template, including those with no native on/off setting.
+- Mirror of PrestaShop's own settings for that email (order status `send_email` flags,
+  configuration keys), with an explicit warning when they disagree and an opt-in checkbox to
+  align them rather than doing it silently.
+
 ## [1.0.0] — 2026-08-12
 
 ### Added

@@ -44,6 +44,51 @@
         <h3>{$mte_template|escape:'htmlall':'UTF-8'}</h3>
       </div>
 
+      <div class="mte__switch{if $mte_blocked} mte__switch--off{/if}">
+        <label class="mte__switch-main">
+          <input type="checkbox" name="mte_blocked" value="1"{if $mte_blocked} checked="checked"{/if}>
+          <strong>{l s='Do not send this email' mod='mailtexteditor'}</strong>
+        </label>
+        <p class="mte__switch-help">
+          {l s='Blocks the send whatever triggers it. Takes effect immediately, and is reversible.' mod='mailtexteditor'}
+        </p>
+
+        {if $mte_native && ($mte_native.states || $mte_native.config)}
+          <div class="mte__native">
+            <span class="mte__native-title">{l s="PrestaShop's own settings for this email:" mod='mailtexteditor'}</span>
+            <ul>
+              {foreach from=$mte_native.states item=state}
+                <li>
+                  <span class="mte__dot{if !$state.enabled} mte__dot--off{/if}"></span>
+                  {l s='Order status' mod='mailtexteditor'} « {$state.name|escape:'htmlall':'UTF-8'} » —
+                  {if $state.enabled}{l s='sends a mail' mod='mailtexteditor'}{else}{l s='does not send' mod='mailtexteditor'}{/if}
+                </li>
+              {/foreach}
+              {foreach from=$mte_native.config item=cfg}
+                <li>
+                  <span class="mte__dot{if !$cfg.enabled} mte__dot--off{/if}"></span>
+                  <code>{$cfg.key|escape:'htmlall':'UTF-8'}</code> —
+                  {if $cfg.enabled}{l s='enabled' mod='mailtexteditor'}{else}{l s='disabled' mod='mailtexteditor'}{/if}
+                </li>
+              {/foreach}
+            </ul>
+            {if $mte_native.divergent}
+              <p class="mte__native-warn">
+                {l s='These settings disagree with each other: one checkbox cannot represent them without losing a distinction you made on purpose. Mirror them only if you mean to align them all.' mod='mailtexteditor'}
+              </p>
+            {/if}
+            <label class="mte__native-apply">
+              <input type="checkbox" name="mte_apply_native" value="1">
+              {l s='Also apply to these native settings' mod='mailtexteditor'}
+            </label>
+          </div>
+        {else}
+          <p class="mte__native-none">
+            {l s='This email has no native on/off setting — the checkbox above is the only way to stop it.' mod='mailtexteditor'}
+          </p>
+        {/if}
+      </div>
+
       {if $mte_current && $mte_current.order_state}
         <div class="alert alert-info mte__note">
           {l s='The subject of this email is the order status name' mod='mailtexteditor'}

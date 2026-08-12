@@ -35,3 +35,17 @@ $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_18863417a6d6
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_2c1bef997fd0b1e46f58d19704fe8309'] = 'Aucune modification à enregistrer.';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_4aa5179b4eeed23387aa9ec021fed53c'] = '%d texte(s) enregistré(s), fichiers de mail régénérés.';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_a273c33c0e23b4f45076727e693768e4'] = 'Fichiers de mail régénérés.';
+$_MODULE['<{mailtexteditor}prestashop>editor_54479af82f947d29ed80c3255a10d832'] = 'Ne pas envoyer ce mail';
+$_MODULE['<{mailtexteditor}prestashop>editor_c15b2a5c2f167a5f319168be060f2911'] = 'Bloque l\'envoi quelle qu\'en soit l\'origine. Effet immédiat et réversible.';
+$_MODULE['<{mailtexteditor}prestashop>editor_c5b516937e959beec32e3605e69c3a47'] = 'Réglages PrestaShop pour ce mail :';
+$_MODULE['<{mailtexteditor}prestashop>editor_57297718fdb439175177cf6b196172d1'] = 'État de commande';
+$_MODULE['<{mailtexteditor}prestashop>editor_80b16a6ea2f58f219feaa51a47090ed5'] = 'envoie un mail';
+$_MODULE['<{mailtexteditor}prestashop>editor_25f1de8029a9555acdd5aa5beca909f8'] = 'n\'envoie pas';
+$_MODULE['<{mailtexteditor}prestashop>editor_a10311459433adf322f2590a4987c423'] = 'activé';
+$_MODULE['<{mailtexteditor}prestashop>editor_075ae3d2fc31640504f814f60e5ef713'] = 'désactivé';
+$_MODULE['<{mailtexteditor}prestashop>editor_e92bf2738527e38595a4e50bbe32e736'] = 'Ces réglages ne concordent pas : une seule case ne peut pas les représenter sans effacer une distinction voulue. Ne les répercutez que si vous souhaitez vraiment tous les aligner.';
+$_MODULE['<{mailtexteditor}prestashop>editor_bbeecbcc90f3acc0dc3627d40615ce1e'] = 'Répercuter aussi dans ces réglages PrestaShop';
+$_MODULE['<{mailtexteditor}prestashop>editor_6a5696c4083b5c3ed468d62546dcd21b'] = 'Ce mail n\'a aucun interrupteur natif — la case ci-dessus est le seul moyen de l\'arrêter.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_0eb637049e58a24191e6f282dedff7fb'] = 'Envoi désactivé pour ce mail.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_dfde3a6823a5a2df9a56deb2bf5fc059'] = 'Envoi réactivé pour ce mail.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_2fa994c931d242ddfaca593cbde4f940'] = '%d réglage(s) PrestaShop mis à jour en conséquence.';
