@@ -321,3 +321,6 @@
 .mte__file--twin .mte__iso { background: var(--mte-off); }
 .mte__file-date { font-variant-numeric: tabular-nums; }
 .mte__file .btn { font-size: .6875rem; padding: .0625rem .375rem; }
+.mte__files-note { color: var(--mte-ink-soft); font-style: italic; font-size: .6875rem; order: 99; width: 100%; }
+.mte [title] { cursor: help; }
+.mte button[title], .mte a[title], .mte input[title], .mte label[title] { cursor: pointer; }

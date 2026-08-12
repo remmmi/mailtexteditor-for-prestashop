@@ -22,7 +22,7 @@
 
   <form method="post" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__bulk">
     <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">
-    <span class="mte__bulk-state">
+    <span class="mte__bulk-state" title="{l s='Number of emails this module currently prevents from being sent.' mod='mailtexteditor'}">
       {if $mte_blocked_count > 0}
         <span class="mte__badge mte__badge--off">{$mte_blocked_count|intval}/{$mte_total_count|intval}</span>
         {l s='email(s) blocked' mod='mailtexteditor'}
@@ -31,15 +31,15 @@
       {/if}
     </span>
     <span class="mte__bulk-actions">
-      <button type="submit" name="mte_bulk" value="block_all" class="btn btn-default btn-sm"
+      <button type="submit" name="mte_bulk" value="block_all" class="btn btn-default btn-sm" title="{l s='Stops every transactional email at once. Reversible, and it changes no PrestaShop setting.' mod='mailtexteditor'}"
               onclick="return confirm('{l s='Block every transactional email? No mail will be sent until you unblock them.' mod='mailtexteditor' js=1}');">
         {l s='Block all' mod='mailtexteditor'}
       </button>
-      <button type="submit" name="mte_bulk" value="unblock_all" class="btn btn-default btn-sm"
+      <button type="submit" name="mte_bulk" value="unblock_all" class="btn btn-default btn-sm" title="{l s='Lifts every block set here. PrestaShop settings are left untouched.' mod='mailtexteditor'}"
               onclick="return confirm('{l s='Unblock every email?' mod='mailtexteditor' js=1}');">
         {l s='Unblock all' mod='mailtexteditor'}
       </button>
-      <button type="submit" name="mte_bulk" value="restore" class="btn btn-default btn-sm mte__bulk-restore"
+      <button type="submit" name="mte_bulk" value="restore" class="btn btn-default btn-sm mte__bulk-restore" title="{l s='Puts back the sending state recorded when this module was installed: order status flags and configuration keys as they were, and no block left.' mod='mailtexteditor'}"
               onclick="return confirm('{l s='Restore the sending state recorded when the module was installed? Native settings will be put back and nothing will stay blocked.' mod='mailtexteditor' js=1}');"
               {if !$mte_snapshot}disabled="disabled"{/if}>
         {l s='Restore original state' mod='mailtexteditor'}
@@ -53,7 +53,8 @@
   </form>
   <form method="post" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__files">
     <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">
-    <span class="mte__files-title">{l s='Mail files' mod='mailtexteditor'}</span>
+    <span class="mte__files-note">{l s='what is actually sent' mod='mailtexteditor'}</span>
+    <span class="mte__files-title" title="{l s='The files actually sent. PrestaShop reads them at send time; the translation catalogue is only used to build them.' mod='mailtexteditor'}">{l s='Mail files' mod='mailtexteditor'}</span>
     {foreach from=$mte_health item=lang}
       <span class="mte__file{if $lang.twin} mte__file--twin{/if}">
         <span class="mte__iso">{$lang.iso|escape:'htmlall':'UTF-8'|upper}</span>
@@ -66,17 +67,18 @@
         {else}
           <strong>{l s='no file' mod='mailtexteditor'}</strong>
         {/if}
-        <button type="submit" name="mte_regen" value="{$lang.iso|escape:'htmlall':'UTF-8'}" class="btn btn-default btn-sm">
-          {l s='Rebuild' mod='mailtexteditor'}
-        </button>
       </span>
     {/foreach}
+    <button type="submit" name="mte_regen" value="all" class="btn btn-default btn-sm"
+            title="{l s='Rebuilds the mail files of every language from the current translations. Takes about ten seconds. Use it when a language was never generated, or after editing translations elsewhere.' mod='mailtexteditor'}">
+      {l s='Rebuild the files' mod='mailtexteditor'}
+    </button>
   </form>
 
   <form method="get" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__picker">
     <input type="hidden" name="controller" value="AdminMailtexteditor">
     <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">
-    <label for="mte-template">{l s='Email to edit' mod='mailtexteditor'}</label>
+    <label for="mte-template" title="{l s='Pick the email to read and rewrite. The dot tells whether it currently goes out.' mod='mailtexteditor'}">{l s='Email to edit' mod='mailtexteditor'}</label>
     <select name="template" id="mte-template" class="fixed-width-xxl" onchange="this.form.submit()">
       {foreach from=$mte_mails item=mail}
         <option value="{$mail.template|escape:'htmlall':'UTF-8'}" class="mte-opt--{$mail.status|escape:'htmlall':'UTF-8'}"{if $mail.template == $mte_template} selected="selected"{/if}>
@@ -107,7 +109,7 @@
 
       <div class="mte__switch{if $mte_blocked} mte__switch--off{/if}">
         <label class="mte__switch-main">
-          <input type="checkbox" name="mte_blocked" value="1"{if $mte_blocked} checked="checked"{/if}>
+          <input type="checkbox" name="mte_blocked" value="1" title="{l s='Stops this one email, whatever triggers it. It works even for emails PrestaShop offers no setting for.' mod='mailtexteditor'}"{if $mte_blocked} checked="checked"{/if}>
           <strong>{l s='Do not send this email' mod='mailtexteditor'}</strong>
         </label>
         <p class="mte__switch-help">
@@ -139,7 +141,7 @@
               </p>
             {/if}
             <label class="mte__native-apply">
-              <input type="checkbox" name="mte_apply_native" value="1">
+              <input type="checkbox" name="mte_apply_native" value="1" title="{l s='Also writes the block into the PrestaShop settings listed above. Left unticked, those settings keep their current values.' mod='mailtexteditor'}">
               {l s='Also apply to these native settings' mod='mailtexteditor'}
             </label>
           </div>
@@ -227,7 +229,7 @@
 
             <div class="mte__preview">
               <div class="mte__preview-bar">
-                <span class="mte__preview-title">{l s='Preview' mod='mailtexteditor'}</span>
+                <span class="mte__preview-title" title="{l s='The email rendered with sample data, from the texts already saved. Click a sentence to select it on the left.' mod='mailtexteditor'}">{l s='Preview' mod='mailtexteditor'}</span>
                 <span class="mte__preview-tabs">
                   {foreach from=$mte_languages item=lang name=pv}
                     <button type="button"
@@ -238,7 +240,7 @@
                     </button>
                   {/foreach}
                 </span>
-                <a class="mte__preview-open" target="_blank" rel="noopener"
+                <a class="mte__preview-open" target="_blank" rel="noopener" title="{l s='Opens this preview full screen in a new tab.' mod='mailtexteditor'}"
                    href="{$mte_base_url|escape:'htmlall':'UTF-8'}&amp;action=preview&amp;template={$mte_template|escape:'url'}&amp;iso={$mte_languages[0].iso_code|escape:'url'}">{l s='open' mod='mailtexteditor'}</a>
               </div>
               <iframe class="mte__frame" id="mte-preview-frame"
@@ -257,11 +259,11 @@
       </div>
 
       <div class="panel-footer mte__footer">
-        <button type="submit" name="mte_save" value="1" class="btn btn-primary pull-right">
+        <button type="submit" name="mte_save" value="1" class="btn btn-primary" title="{l s='Writes the texts, clears the translation cache, then rebuilds the mail files of every language.' mod='mailtexteditor'}">
           <i class="process-icon-save"></i> {l s='Save and regenerate' mod='mailtexteditor'}
         </button>
         <span class="mte__hint">
-          {l s='Saving writes the texts, clears the translation cache and regenerates the mail files.' mod='mailtexteditor'}
+          {l s='Saving rebuilds the files of every language, not just this email: PrestaShop generates them per theme and language.' mod='mailtexteditor'}
         </span>
       </div>
     </form>

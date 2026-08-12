@@ -36,7 +36,7 @@ class Mailtexteditor extends Module
     public function __construct()
     {
         $this->name = 'mailtexteditor';
-        $this->version = '1.2.0';
+        $this->version = '1.3.0';
         $this->author = 'LCM';
         $this->tab = 'administration';
         $this->need_instance = 0;

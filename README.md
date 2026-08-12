@@ -47,8 +47,8 @@ wording under an Italian subject — and nothing in the translation catalogue re
 the translations are there.
 
 The **Mail files** bar shows, per language, how many files exist and when they were written,
-and flags any language whose files are byte-identical to another's. One **Rebuild** button per
-language fixes it.
+and flags any language whose files are byte-identical to another's. A **Rebuild the files** button fixes it — one pass over every
+language, about ten seconds.
 
 ## Switching an email off
 

@@ -207,24 +207,15 @@ class AdminMailtexteditorController extends ModuleAdminController
      */
     private function handleRegen()
     {
-        $iso = Tools::getValue('mte_regen');
-        $language = null;
-        foreach ($this->getEditableLanguages() as $lang) {
-            if ($lang['iso_code'] === $iso) {
-                $language = $lang;
-            }
-        }
+        $languages = $this->getEditableLanguages();
 
-        if ($language === null) {
-            $this->errors[] = $this->l('Unknown language.');
-
-            return false;
-        }
-
-        if ($this->generator->generate([$language['locale']])) {
+        // Every language in one go: PrestaShop generates per theme and
+        // language anyway, and the whole pass takes about ten seconds — not
+        // enough to justify making the merchant choose.
+        if ($this->generator->generate($this->getLocales($languages))) {
             $this->confirmations[] = sprintf(
-                $this->l('Mail files rebuilt for %s.'),
-                $language['name']
+                $this->l('Mail files rebuilt for %d language(s).'),
+                count($languages)
             );
 
             return true;

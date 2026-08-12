@@ -4,6 +4,22 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] — 2026-08-12
+
+### Added
+
+- A tooltip on every control, and a short line of intent under each area, in English with a
+  full French translation — 84 strings, none untranslated.
+
+### Changed
+
+- One **Rebuild the files** button instead of one per language. Saving already rebuilds every
+  language (PrestaShop generates per theme and language, never per template), and a full pass
+  takes about ten seconds — not enough to make anyone choose. The per-language readout stays:
+  it is the diagnosis that matters, not the button.
+- The footer now says what saving really does: it rebuilds every language, not just the email
+  on screen.
+
 ## [1.2.0] — 2026-08-12
 
 ### Added
