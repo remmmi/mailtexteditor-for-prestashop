@@ -8,8 +8,6 @@ strings, with nothing telling you which email a string belongs to. You cannot ju
 wording that way. This module groups the strings **per email**, shows them as one editable
 document per language, and puts a live preview next to them.
 
-![screen: languages stacked on the left, preview facing them on the right](docs/screenshot.png)
-
 ## What it does
 
 - **One document per language, not one field per string.** The body of an email is shown as
