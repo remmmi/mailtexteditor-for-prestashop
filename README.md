@@ -48,11 +48,13 @@ No database table is created, no external dependency, no core override.
 
 ## Install
 
-Download the [latest release](../../releases) zip, then *Modules → Upload a module*. Or clone
-into `modules/`:
+Download the [latest release](../../releases) zip, then *Modules → Upload a module*.
+
+Or clone it — **note the target folder**: PrestaShop derives the module class from its folder
+name, so it must be `mailtexteditor`, not the repository name.
 
 ```bash
-git clone https://github.com/<your-account>/mailtexteditor.git modules/mailtexteditor
+git clone https://github.com/remmmi/mailtexteditor-for-prestashop.git modules/mailtexteditor
 ```
 
 Then install it from *Modules*, and open **Design → Email texts**.
