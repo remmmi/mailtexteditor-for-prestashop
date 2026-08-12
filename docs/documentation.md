@@ -39,6 +39,17 @@ silently shifting every following segment into the wrong string.
 `§` was picked after checking it appears in none of the shipped mail strings, unlike `[1]`,
 `{var}` or `%s`, which are all meaningful tokens.
 
+## Languages that were never generated
+
+PrestaShop ships its email catalogues translated, but writes `mails/<iso>/*.html` only for the
+languages someone actually generated. An untouched Italian shop therefore sends **English**
+wording under an Italian subject — and nothing in the translation catalogue reveals it, since
+the translations are there.
+
+The **Mail files** bar shows, per language, how many files exist and when they were written,
+and flags any language whose files are byte-identical to another's. One **Rebuild** button per
+language fixes it.
+
 ## Switching an email off
 
 A checkbox stops an email from being sent at all. It works through the

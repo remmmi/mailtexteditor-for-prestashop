@@ -86,6 +86,7 @@ class AdminMailtexteditorController extends ModuleAdminController
             'mte_blocked_count' => count($this->switch->getBlocked()),
             'mte_total_count' => count($mails),
             'mte_snapshot' => $this->switch->getSnapshot(),
+            'mte_health' => $this->generator->getHealth($languages),
             'mte_legend' => $this->buildLegend($strings),
             'mte_marker' => MailtexteditorDocument::MARKER,
             'mte_generated' => $template ? $this->generator->getGeneratedTimes($template, $languages) : [],
@@ -102,6 +103,10 @@ class AdminMailtexteditorController extends ModuleAdminController
 
     public function postProcess()
     {
+        if (Tools::isSubmit('mte_regen')) {
+            return $this->handleRegen();
+        }
+
         if (Tools::isSubmit('mte_bulk')) {
             return $this->handleBulk();
         }
@@ -191,6 +196,45 @@ class AdminMailtexteditorController extends ModuleAdminController
         }
 
         return $mails;
+    }
+
+    /**
+     * Rebuilds the mail files of one language on demand.
+     *
+     * Separate from saving because the two problems are different: saving
+     * pushes new wording out, this repairs files that were never written for
+     * a language in the first place.
+     */
+    private function handleRegen()
+    {
+        $iso = Tools::getValue('mte_regen');
+        $language = null;
+        foreach ($this->getEditableLanguages() as $lang) {
+            if ($lang['iso_code'] === $iso) {
+                $language = $lang;
+            }
+        }
+
+        if ($language === null) {
+            $this->errors[] = $this->l('Unknown language.');
+
+            return false;
+        }
+
+        if ($this->generator->generate([$language['locale']])) {
+            $this->confirmations[] = sprintf(
+                $this->l('Mail files rebuilt for %s.'),
+                $language['name']
+            );
+
+            return true;
+        }
+
+        foreach ($this->generator->getErrors() as $error) {
+            $this->errors[] = $error;
+        }
+
+        return false;
     }
 
     /**

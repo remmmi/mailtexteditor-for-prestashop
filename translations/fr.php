@@ -67,3 +67,11 @@ $_MODULE['<{mailtexteditor}prestashop>editor_556164a8995561eebc9f5b88900c12b8'] 
 $_MODULE['<{mailtexteditor}prestashop>editor_210837eba1d37a03d8bb89904e86cbdd'] = 'il ne part que dans certains cas';
 $_MODULE['<{mailtexteditor}prestashop>editor_621048f02b005a9c38e8521078ab87a4'] = 'il ne part jamais';
 $_MODULE['<{mailtexteditor}prestashop>editor_db61b93c3b468e861f57d4b529dcbfe1'] = 'Comment fonctionne cet éditeur';
+$_MODULE['<{mailtexteditor}prestashop>editor_37f3a51de63012d9060d5ff8ccab2b0f'] = 'Fichiers de mail';
+$_MODULE['<{mailtexteditor}prestashop>editor_195f766899931330f8edd646580df783'] = 'fichiers identiques à';
+$_MODULE['<{mailtexteditor}prestashop>editor_d02bcc1ce66f804dd9d5024ed5b90297'] = 'cette langue n\'a jamais été générée';
+$_MODULE['<{mailtexteditor}prestashop>editor_45b963397aa40d4a0063e0d85e4fe7a1'] = 'fichiers';
+$_MODULE['<{mailtexteditor}prestashop>editor_842c043341a95ecd05486104b0b2ed67'] = 'aucun fichier';
+$_MODULE['<{mailtexteditor}prestashop>editor_1c6aac0280240c97962b30423f1f852b'] = 'Régénérer';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_89609912547dd0677ebf8c904f04e1aa'] = 'Langue inconnue.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_25d1110f676cffe5773e2badd7cc52ed'] = 'Fichiers de mail régénérés pour %s.';

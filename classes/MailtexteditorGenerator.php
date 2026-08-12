@@ -191,6 +191,67 @@ class MailtexteditorGenerator
     }
 
     /**
+     * Health of the generated files, one entry per language.
+     *
+     * The telling symptom is a language whose files are byte-identical to
+     * another's: PrestaShop ships the catalogues translated but writes the
+     * files only for the languages someone generated, so an untouched Italian
+     * shop sends English. Comparing the files is the only way to see it —
+     * the catalogue looks perfectly healthy.
+     *
+     * @param array<int, array> $languages
+     *
+     * @return array<int, array>
+     */
+    public function getHealth(array $languages)
+    {
+        $fingerprints = [];
+        $health = [];
+
+        foreach ($languages as $lang) {
+            $iso = $lang['iso_code'];
+            $files = (array) glob(_PS_MAIL_DIR_ . $iso . '/*.html');
+            $stamp = '';
+            $newest = null;
+
+            foreach ($files as $file) {
+                $stamp .= md5_file($file);
+                $time = filemtime($file);
+                if ($newest === null || $time > $newest) {
+                    $newest = $time;
+                }
+            }
+
+            $fingerprints[$iso] = $files ? md5($stamp) : null;
+            $health[] = [
+                'id_lang' => (int) $lang['id_lang'],
+                'iso' => $iso,
+                'locale' => $lang['locale'],
+                'name' => $lang['name'],
+                'count' => count($files),
+                'generated_at' => $newest,
+                'twin' => null,
+            ];
+        }
+
+        // Flag any language sharing another's exact set of files.
+        foreach ($health as $i => $entry) {
+            if ($fingerprints[$entry['iso']] === null) {
+                continue;
+            }
+            foreach ($fingerprints as $iso => $print) {
+                if ($iso !== $entry['iso'] && $print === $fingerprints[$entry['iso']]) {
+                    $health[$i]['twin'] = $iso;
+
+                    break;
+                }
+            }
+        }
+
+        return $health;
+    }
+
+    /**
      * Path of the generated file for one template and one language.
      *
      * The folder uses the language ISO code ("fr"), not the locale ("fr-FR") —

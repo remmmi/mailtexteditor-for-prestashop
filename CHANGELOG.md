@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — 2026-08-12
+
+### Added
+
+- Mail files bar: one entry per language, with how many files exist, when they were written,
+  and a **Rebuild** button.
+- Detection of a language that was never generated. PrestaShop ships the catalogues
+  translated but writes the files only for languages someone generated, so an untouched
+  Italian shop sends English — and nothing in the catalogue reveals it. The bar compares the
+  files across languages and flags any set identical to another's.
+
 ## [1.1.0] — 2026-08-12
 
 ### Added

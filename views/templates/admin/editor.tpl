@@ -51,6 +51,28 @@
       </span>
     {/if}
   </form>
+  <form method="post" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__files">
+    <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">
+    <span class="mte__files-title">{l s='Mail files' mod='mailtexteditor'}</span>
+    {foreach from=$mte_health item=lang}
+      <span class="mte__file{if $lang.twin} mte__file--twin{/if}">
+        <span class="mte__iso">{$lang.iso|escape:'htmlall':'UTF-8'|upper}</span>
+        {if $lang.twin}
+          <strong>{l s='same files as' mod='mailtexteditor'} {$lang.twin|escape:'htmlall':'UTF-8'|upper}</strong>
+          &mdash; {l s='this language was never generated' mod='mailtexteditor'}
+        {elseif $lang.count}
+          {$lang.count|intval} {l s='files' mod='mailtexteditor'}
+          <span class="mte__file-date">{$lang.generated_at|date_format:"%d/%m/%Y"}</span>
+        {else}
+          <strong>{l s='no file' mod='mailtexteditor'}</strong>
+        {/if}
+        <button type="submit" name="mte_regen" value="{$lang.iso|escape:'htmlall':'UTF-8'}" class="btn btn-default btn-sm">
+          {l s='Rebuild' mod='mailtexteditor'}
+        </button>
+      </span>
+    {/foreach}
+  </form>
+
   <form method="get" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__picker">
     <input type="hidden" name="controller" value="AdminMailtexteditor">
     <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">

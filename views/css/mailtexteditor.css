@@ -301,3 +301,23 @@
 .mte__howto:not([open]) summary::before { transform: rotate(-90deg); }
 .mte__howto:not([open]) summary { margin: 0; }
 .mte__howto[open] summary { margin-bottom: .5rem; }
+
+/* ------------------------------------------------------------ mail files */
+/* A language whose files match another's was never generated: it is sending
+   the other language's wording, which no catalogue check would reveal. */
+.mte__files {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  padding: .625rem 1.25rem;
+  border-bottom: 1px solid var(--mte-line-soft);
+  font-size: .75rem;
+  color: var(--mte-ink-soft);
+}
+.mte__files-title { font-weight: 600; color: var(--mte-ink); text-transform: uppercase; letter-spacing: .06em; }
+.mte__file { display: flex; align-items: center; gap: .375rem; padding: .1875rem .375rem; border: 1px solid transparent; border-radius: 2px; }
+.mte__file--twin { background: var(--mte-off-soft); border-color: var(--mte-off); color: var(--mte-off); }
+.mte__file--twin .mte__iso { background: var(--mte-off); }
+.mte__file-date { font-variant-numeric: tabular-nums; }
+.mte__file .btn { font-size: .6875rem; padding: .0625rem .375rem; }
