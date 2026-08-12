@@ -1,4 +1,8 @@
 <?php
+/**
+ * mailtexteditor — Copyright (C) 2024-2026 LCM
+ * @license GPL-3.0-or-later — see the bundled LICENSE file
+ */
 
 global $_MODULE;
 $_MODULE = array();
