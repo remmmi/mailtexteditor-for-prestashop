@@ -35,6 +35,38 @@
     <noscript><button type="submit" class="btn btn-default">{l s='Open' mod='mailtexteditor'}</button></noscript>
   </form>
 
+  <form method="post" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__bulk">
+    <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">
+    <span class="mte__bulk-state">
+      {if $mte_blocked_count > 0}
+        <span class="mte__badge mte__badge--off">{$mte_blocked_count|intval}/{$mte_total_count|intval}</span>
+        {l s='email(s) blocked' mod='mailtexteditor'}
+      {else}
+        <span class="mte__badge mte__badge--on">{l s='all sending' mod='mailtexteditor'}</span>
+      {/if}
+    </span>
+    <span class="mte__bulk-actions">
+      <button type="submit" name="mte_bulk" value="block_all" class="btn btn-default btn-sm"
+              onclick="return confirm('{l s='Block every transactional email? No mail will be sent until you unblock them.' mod='mailtexteditor' js=1}');">
+        {l s='Block all' mod='mailtexteditor'}
+      </button>
+      <button type="submit" name="mte_bulk" value="unblock_all" class="btn btn-default btn-sm"
+              onclick="return confirm('{l s='Unblock every email?' mod='mailtexteditor' js=1}');">
+        {l s='Unblock all' mod='mailtexteditor'}
+      </button>
+      <button type="submit" name="mte_bulk" value="restore" class="btn btn-default btn-sm mte__bulk-restore"
+              onclick="return confirm('{l s='Restore the sending state recorded when the module was installed? Native settings will be put back and nothing will stay blocked.' mod='mailtexteditor' js=1}');"
+              {if !$mte_snapshot}disabled="disabled"{/if}>
+        {l s='Restore original state' mod='mailtexteditor'}
+      </button>
+    </span>
+    {if $mte_snapshot}
+      <span class="mte__bulk-snap" title="{l s='State recorded before the module changed anything' mod='mailtexteditor'}">
+        {l s='original state recorded on' mod='mailtexteditor'} {$mte_snapshot.taken_at|escape:'htmlall':'UTF-8'}
+      </span>
+    {/if}
+  </form>
+
   {if $mte_template}
     <form method="post" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__form">
       <input type="hidden" name="template" value="{$mte_template|escape:'htmlall':'UTF-8'}">

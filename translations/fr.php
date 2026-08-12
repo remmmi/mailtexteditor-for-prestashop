@@ -49,3 +49,17 @@ $_MODULE['<{mailtexteditor}prestashop>editor_6a5696c4083b5c3ed468d62546dcd21b'] 
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_0eb637049e58a24191e6f282dedff7fb'] = 'Envoi désactivé pour ce mail.';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_dfde3a6823a5a2df9a56deb2bf5fc059'] = 'Envoi réactivé pour ce mail.';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_2fa994c931d242ddfaca593cbde4f940'] = '%d réglage(s) PrestaShop mis à jour en conséquence.';
+$_MODULE['<{mailtexteditor}prestashop>editor_3a5eeb03c6d613a25592644b26811aee'] = 'mail(s) bloqué(s)';
+$_MODULE['<{mailtexteditor}prestashop>editor_0c6064a77ece7993f8fab3e315c546fe'] = 'tous actifs';
+$_MODULE['<{mailtexteditor}prestashop>editor_4944e895ae1532fea8c5b3b27eaf817f'] = 'Tout bloquer';
+$_MODULE['<{mailtexteditor}prestashop>editor_c6e8f83fc93aa80d14797ba9ddcbd9e1'] = 'Tout débloquer';
+$_MODULE['<{mailtexteditor}prestashop>editor_f9bcc9122af195f61b2c278a0c5ee1e9'] = 'Rétablir l\'état d\'origine';
+$_MODULE['<{mailtexteditor}prestashop>editor_e28b43a1aaf95b4c50a9476f1d523057'] = 'Bloquer tous les mails transactionnels ? Plus aucun mail ne partira jusqu\'à déblocage.';
+$_MODULE['<{mailtexteditor}prestashop>editor_840eff4d56b0d441be6c82385d09507e'] = 'Débloquer tous les mails ?';
+$_MODULE['<{mailtexteditor}prestashop>editor_b80cc0e3e9245ecc0e8a220463b16630'] = 'Rétablir l\'état d\'envoi enregistré à l\'installation du module ? Les réglages PrestaShop seront remis et plus rien ne restera bloqué.';
+$_MODULE['<{mailtexteditor}prestashop>editor_fb23f7d38fd5c90be9194a0a15617689'] = 'État enregistré avant toute modification par le module';
+$_MODULE['<{mailtexteditor}prestashop>editor_4c06234e743211425ee769f81d6cc7b2'] = 'état d\'origine enregistré le';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_ee080d5e700d7979c1209be7d9487f4c'] = '%d mail(s) bloqué(s). Plus aucun mail transactionnel ne partira.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_128901a3a710ea40d7d15c3c273d03cf'] = '%d mail(s) débloqué(s).';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_f4fbca61c4014b5c5f578a3d5265c550'] = 'Aucun état d\'origine n\'a été enregistré — rien à rétablir.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_da411710039b9b27fc0f704f8e83457f'] = 'État d\'origine rétabli : %d réglage(s) PrestaShop remis, plus aucun blocage.';

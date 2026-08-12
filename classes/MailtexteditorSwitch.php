@@ -39,6 +39,9 @@ class MailtexteditorSwitch
     /** Templates whose sending is disabled, as a JSON list. */
     const KEY = 'MAILTEXTEDITOR_BLOCKED';
 
+    /** Native sending state as it was before this module touched anything. */
+    const SNAPSHOT = 'MAILTEXTEDITOR_SNAPSHOT';
+
     /**
      * Templates that do have a native on/off configuration key.
      * A key set to '0' means "do not send" in PrestaShop's own settings.
@@ -165,6 +168,127 @@ class MailtexteditorSwitch
         }
 
         return $changed;
+    }
+
+    /**
+     * Blocks or unblocks every template at once.
+     *
+     * @param array<int, string> $templates
+     * @param bool $blocked
+     *
+     * @return int templates affected
+     */
+    public function setAll(array $templates, $blocked)
+    {
+        $before = $this->getBlocked();
+        $after = $blocked ? array_values(array_unique($templates)) : [];
+        sort($after);
+        Configuration::updateValue(self::KEY, json_encode($after));
+
+        return $blocked ? count(array_diff($after, $before)) : count($before);
+    }
+
+    /**
+     * Records the native sending state so it can be handed back later.
+     *
+     * Taken at install time, before anything is touched: its whole value is
+     * being the state the shop had before this module existed, so it is never
+     * overwritten afterwards.
+     *
+     * @param bool $force
+     *
+     * @return bool true when a snapshot was written
+     */
+    public function captureSnapshot($force = false)
+    {
+        if (!$force && $this->hasSnapshot()) {
+            return false;
+        }
+
+        $states = [];
+        $rows = Db::getInstance()->executeS(
+            'SELECT `id_order_state`, `send_email` FROM `' . _DB_PREFIX_ . 'order_state` WHERE `deleted` = 0'
+        );
+        foreach ((array) $rows as $row) {
+            $states[(int) $row['id_order_state']] = (int) $row['send_email'];
+        }
+
+        $config = [];
+        foreach (self::NATIVE_CONFIG as $keys) {
+            foreach ($keys as $key) {
+                $config[$key] = (int) Configuration::get($key);
+            }
+        }
+
+        return (bool) Configuration::updateValue(self::SNAPSHOT, json_encode([
+            'taken_at' => date('Y-m-d H:i:s'),
+            'states' => $states,
+            'config' => $config,
+        ]));
+    }
+
+    /**
+     * @return bool
+     */
+    public function hasSnapshot()
+    {
+        $raw = Configuration::get(self::SNAPSHOT);
+
+        return $raw && is_array(json_decode($raw, true));
+    }
+
+    /**
+     * @return array|null
+     */
+    public function getSnapshot()
+    {
+        $raw = Configuration::get(self::SNAPSHOT);
+        $data = $raw ? json_decode($raw, true) : null;
+
+        return is_array($data) ? $data : null;
+    }
+
+    /**
+     * Puts the shop back where it was before this module: native settings as
+     * recorded, and nothing blocked.
+     *
+     * @return int|null settings restored, null when there is no snapshot
+     */
+    public function restoreSnapshot()
+    {
+        $snap = $this->getSnapshot();
+        if ($snap === null) {
+            return null;
+        }
+
+        $restored = 0;
+        $states = isset($snap['states']) ? (array) $snap['states'] : [];
+        $config = isset($snap['config']) ? (array) $snap['config'] : [];
+
+        foreach ($states as $id => $send) {
+            $current = Db::getInstance()->getValue(
+                'SELECT `send_email` FROM `' . _DB_PREFIX_ . 'order_state` WHERE `id_order_state` = ' . (int) $id
+            );
+            if ($current === false || (int) $current === (int) $send) {
+                continue;
+            }
+            if (Db::getInstance()->update('order_state', ['send_email' => (int) $send], '`id_order_state` = ' . (int) $id)) {
+                ++$restored;
+            }
+        }
+
+        foreach ($config as $key => $value) {
+            if ((int) Configuration::get($key) === (int) $value) {
+                continue;
+            }
+            if (Configuration::updateValue($key, (int) $value)) {
+                ++$restored;
+            }
+        }
+
+        Configuration::updateValue(self::KEY, json_encode([]));
+
+        return $restored;
     }
 
     /**

@@ -83,6 +83,9 @@ class AdminMailtexteditorController extends ModuleAdminController
             'mte_documents' => $this->composeDocuments($strings, $languages),
             'mte_blocked' => $template ? $this->switch->isBlocked($template) : false,
             'mte_native' => $template ? $this->switch->getNativeSettings($template) : null,
+            'mte_blocked_count' => count($this->switch->getBlocked()),
+            'mte_total_count' => count($mails),
+            'mte_snapshot' => $this->switch->getSnapshot(),
             'mte_legend' => $this->buildLegend($strings),
             'mte_marker' => MailtexteditorDocument::MARKER,
             'mte_generated' => $template ? $this->generator->getGeneratedTimes($template, $languages) : [],
@@ -99,6 +102,10 @@ class AdminMailtexteditorController extends ModuleAdminController
 
     public function postProcess()
     {
+        if (Tools::isSubmit('mte_bulk')) {
+            return $this->handleBulk();
+        }
+
         if (!Tools::isSubmit('mte_save')) {
             return parent::postProcess();
         }
@@ -163,6 +170,43 @@ class AdminMailtexteditorController extends ModuleAdminController
         );
 
         return true;
+    }
+
+    /**
+     * The three shop-wide actions: block everything, unblock everything, or
+     * hand the shop back the sending state it had before this module existed.
+     */
+    private function handleBulk()
+    {
+        $action = Tools::getValue('mte_bulk');
+
+        if ($action === 'block_all' || $action === 'unblock_all') {
+            $blocked = $action === 'block_all';
+            $templates = array_column($this->catalog->getMails(), 'template');
+            $n = $this->switch->setAll($templates, $blocked);
+            $this->confirmations[] = $blocked
+                ? sprintf($this->l('%d email(s) blocked. No transactional mail will be sent.'), $n)
+                : sprintf($this->l('%d email(s) unblocked.'), $n);
+
+            return true;
+        }
+
+        if ($action === 'restore') {
+            $restored = $this->switch->restoreSnapshot();
+            if ($restored === null) {
+                $this->errors[] = $this->l('No original state was recorded — nothing to restore.');
+
+                return false;
+            }
+            $this->confirmations[] = sprintf(
+                $this->l('Original state restored: %d native setting(s) put back, nothing blocked any more.'),
+                $restored
+            );
+
+            return true;
+        }
+
+        return false;
     }
 
     /**

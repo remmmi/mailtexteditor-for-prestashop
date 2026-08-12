@@ -52,6 +52,9 @@ class Mailtexteditor extends Module
 
     public function install()
     {
+        // Recorded before anything is touched: this is what "restore" hands back.
+        (new MailtexteditorSwitch())->captureSnapshot();
+
         return parent::install()
             && $this->installTab()
             && $this->registerHook('actionEmailSendBefore');

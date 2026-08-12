@@ -53,6 +53,12 @@ rarely one to one:
 - `account` maps to a single key, `PS_CUSTOMER_CREATION_EMAIL`;
 - `order_conf` maps to nothing at all.
 
+A bar at the top carries the shop-wide actions: **Block all**, **Unblock all**, and **Restore
+original state**. The last one hands the shop back the sending state recorded **at install
+time**, before the module touched anything — native settings included. All three ask for
+confirmation, and the bar shows how many emails are currently blocked, plus the date of the
+recorded state.
+
 When those settings disagree — one status sending, another not — the screen says so and does
 **not** decide for you. Ticking *"Also apply to these native settings"* aligns them all, which
 is offered explicitly rather than done silently: flattening three statuses into one checkbox

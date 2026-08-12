@@ -64,3 +64,12 @@
 .mte__native-apply { font-weight: 400; color: #444; cursor: pointer; }
 .mte__native-apply input { margin-right: 6px; }
 .mte__native-none { margin: 8px 0 0 22px; font-size: 12px; color: #888; font-style: italic; }
+.mte__bulk { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; border-bottom: 1px solid #e0e0e0; background: #f6f6f6; font-size: 12px; }
+.mte__bulk-state { color: #555; }
+.mte__badge { display: inline-block; border-radius: 3px; padding: 1px 7px; font-weight: 600; color: #fff; }
+.mte__badge--on { background: #5cb85c; }
+.mte__badge--off { background: #c9302c; }
+.mte__bulk-actions { display: flex; gap: 6px; }
+.mte__bulk-restore { border-color: #b89968; color: #7a6034; }
+.mte__bulk-restore[disabled] { opacity: .45; cursor: not-allowed; }
+.mte__bulk-snap { margin-left: auto; color: #999; font-style: italic; cursor: help; }

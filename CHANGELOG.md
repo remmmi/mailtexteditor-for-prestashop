@@ -13,6 +13,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Mirror of PrestaShop's own settings for that email (order status `send_email` flags,
   configuration keys), with an explicit warning when they disagree and an opt-in checkbox to
   align them rather than doing it silently.
+- Shop-wide actions: block all, unblock all, and restore the sending state recorded at
+  install time — native settings included.
+- The native sending state is snapshotted on install, before anything is touched, and is
+  never overwritten afterwards.
 
 ## [1.0.0] — 2026-08-12
 
