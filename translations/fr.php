@@ -1,0 +1,37 @@
+<?php
+
+global $_MODULE;
+$_MODULE = array();
+$_MODULE['<{mailtexteditor}prestashop>editor_96e21d608b647d5ad6d1f70b80122767'] = 'Textes des mails transactionnels';
+$_MODULE['<{mailtexteditor}prestashop>editor_f484570d7cf557020e11ace406901b10'] = 'thème';
+$_MODULE['<{mailtexteditor}prestashop>editor_5ff0894c5bfb533141bf81b9d978a6ad'] = 'Mail à modifier';
+$_MODULE['<{mailtexteditor}prestashop>editor_121ebeeca2ef25cfd8c657d12de605d8'] = '[interne]';
+$_MODULE['<{mailtexteditor}prestashop>editor_1f982d988d45344bf00cd08220780a1e'] = 'segments';
+$_MODULE['<{mailtexteditor}prestashop>editor_789183b7e98646c11d5f0544c8f3c4c9'] = 'envois';
+$_MODULE['<{mailtexteditor}prestashop>editor_c3bf447eabe632720a3aa1a7ce401274'] = 'Ouvrir';
+$_MODULE['<{mailtexteditor}prestashop>editor_680f46629bd096000dca9f79d8fda455'] = 'Le sujet de ce mail est le nom de l\'état de commande';
+$_MODULE['<{mailtexteditor}prestashop>editor_9e4a101879c9857cee24fee3ce69b28f'] = 'il se modifie dans Commandes > Statuts.';
+$_MODULE['<{mailtexteditor}prestashop>editor_c7892ebbb139886662c6f2fc8c450710'] = 'Sujet';
+$_MODULE['<{mailtexteditor}prestashop>editor_2916b30b4b66a3d883e9408b36538d73'] = 'À conserver :';
+$_MODULE['<{mailtexteditor}prestashop>editor_9ae73c65f418e6f79ceb4f0e4a4b98d5'] = 'modifié';
+$_MODULE['<{mailtexteditor}prestashop>editor_c99ab976136c7064879a76b27c4a540f'] = 'Corps du message';
+$_MODULE['<{mailtexteditor}prestashop>editor_ae5bd48a7723e949e7cd750f7e7c76be'] = 'Le mail se lit et se modifie d\'un seul tenant. Chaque ligne est un segment, précédé de son repère.';
+$_MODULE['<{mailtexteditor}prestashop>editor_ab02b708a516b440ddc0e56157a8f218'] = 'Gardez les repères : ils indiquent à quel endroit du mail chaque phrase revient. Le texte après le repère est libre.';
+$_MODULE['<{mailtexteditor}prestashop>editor_47a127517f5024691883642e8db79fd5'] = 'Les lignes vides et les retours à la ligne sont libres : seuls les repères comptent.';
+$_MODULE['<{mailtexteditor}prestashop>editor_03db063971fbaa48de5383f4175888db'] = 'Conservez les variables telles quelles :';
+$_MODULE['<{mailtexteditor}prestashop>editor_78bb85692d2ae9583ee8171800978d33'] = 'Segments communs à d\'autres mails (les modifier ici les modifie partout) :';
+$_MODULE['<{mailtexteditor}prestashop>editor_c1e89e907c530f1673d881fbcbcc5343'] = 'Aucun texte modifiable pour ce mail.';
+$_MODULE['<{mailtexteditor}prestashop>editor_31fde7b05ac8952dacf4af8a704074ec'] = 'Aperçu';
+$_MODULE['<{mailtexteditor}prestashop>editor_7cef8a734855777c2a9d0caf42666e69'] = 'ouvrir';
+$_MODULE['<{mailtexteditor}prestashop>editor_5170fb5e503dd26d53579d3fea0815cc'] = 'Aperçu du mail';
+$_MODULE['<{mailtexteditor}prestashop>editor_190420720f8736836617febae2c0e092'] = 'Cliquez sur une phrase de l\'aperçu pour la retrouver et la sélectionner dans le texte à gauche.';
+$_MODULE['<{mailtexteditor}prestashop>editor_85976718b4b883cbead01b9e712e34e1'] = 'Rendu à partir des textes enregistrés, avec des données d\'exemple : enregistrez pour y voir vos modifications.';
+$_MODULE['<{mailtexteditor}prestashop>editor_80ad7182779c2c064d4f13ad257d3020'] = 'Enregistrer et régénérer';
+$_MODULE['<{mailtexteditor}prestashop>editor_c308f54dd1455f32cd4e0eb7d4487f21'] = 'L\'enregistrement écrit les textes, vide le cache de traduction et régénère les fichiers de mail.';
+$_MODULE['<{mailtexteditor}prestashop>mailtexteditor_153b4490f586d24e9956daf26fa971ca'] = 'Éditeur de textes des mails transactionnels';
+$_MODULE['<{mailtexteditor}prestashop>mailtexteditor_068fd1d8a3cb9776e8a24dd8ccb875b4'] = 'Modifie le sujet et le texte des mails transactionnels dans toutes les langues, puis régénère les fichiers.';
+$_MODULE['<{mailtexteditor}prestashop>mailtexteditor_18649f563701c9b36ff5bea0c46d4fcd'] = 'Désinstaller ? Les textes déjà enregistrés restent en base.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_18863417a6d64f1b507a6541bbb2fbec'] = 'Mail inconnu.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_2c1bef997fd0b1e46f58d19704fe8309'] = 'Aucune modification à enregistrer.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_4aa5179b4eeed23387aa9ec021fed53c'] = '%d texte(s) enregistré(s), fichiers de mail régénérés.';
+$_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_a273c33c0e23b4f45076727e693768e4'] = 'Fichiers de mail régénérés.';

@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the project adheres to [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] — 2026-08-12
+
+### Added
+
+- Back-office screen listing every mail template of the active mail theme,
+  customer-facing first, ordered by how many were actually sent.
+- Document editing: the body of an email is shown as running text, one segment
+  per line, anchored by a `§N` marker — instead of one form field per string.
+- Side-by-side layout: languages stacked on the left, live preview facing them.
+- Click-to-locate: clicking a sentence in the preview selects the matching
+  segment in the editor.
+- Subject editing, including the second themed row a subject needs to be
+  visible in a real email.
+- Shared-segment warning: a string used by several templates is flagged before
+  it gets edited.
+- Placeholder guard: a save that drops `{variable}`, `[1]…[/1]` or `%s` is
+  refused, naming what went missing.
+- French translation of the interface.
