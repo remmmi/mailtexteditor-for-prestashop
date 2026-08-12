@@ -1,0 +1,109 @@
+name: Release
+
+# Two ways in:
+#  - "Run workflow" from the Actions tab, giving the new version: it bumps the
+#    files, commits, tags and publishes.
+#  - pushing a v* tag by hand: it only builds and publishes.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'New version, without the leading v (e.g. 1.1.0)'
+        required: true
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: v
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building version $VERSION"
+
+      - name: Check version format
+        run: |
+          echo "${{ steps.v.outputs.version }}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' \
+            || { echo "::error::Version must look like 1.2.3"; exit 1; }
+
+      - name: Bump version in module files
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          sed -i "s/\$this->version = '[^']*';/\$this->version = '$V';/" mailtexteditor.php
+          sed -i "s|<version><!\[CDATA\[[^]]*\]\]></version>|<version><![CDATA[$V]]></version>|" config.xml
+          grep -n "version" mailtexteditor.php config.xml | head -4
+
+      - name: Refuse a mismatch between the module and the tag
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          IN_PHP=$(grep -oP "(?<=\\\$this->version = ')[^']+" mailtexteditor.php)
+          IN_XML=$(grep -oP '(?<=<version><!\[CDATA\[)[^]]+' config.xml)
+          echo "tag=$V  php=$IN_PHP  xml=$IN_XML"
+          [ "$IN_PHP" = "$V" ] && [ "$IN_XML" = "$V" ] \
+            || { echo "::error::Version mismatch — bump mailtexteditor.php and config.xml to $V"; exit 1; }
+
+      - name: Lint PHP
+        run: |
+          find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l > /dev/null
+          echo "PHP syntax OK"
+
+      - name: Commit and tag
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add mailtexteditor.php config.xml
+          git diff --staged --quiet || git commit -m "chore: release v$V"
+          git tag -a "v$V" -m "mailtexteditor $V"
+          git push origin HEAD:${{ github.ref_name }}
+          git push origin "v$V"
+
+      # The archive root folder MUST be "mailtexteditor": PrestaShop derives the
+      # module class from it, so GitHub's own source archive (named after the
+      # repository) produces a module that never loads.
+      - name: Build the installable zip
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          mkdir -p build/mailtexteditor
+          rsync -a \
+            --exclude='.git' --exclude='.github' --exclude='build' \
+            --exclude='*.zip' --exclude='.gitignore' \
+            ./ build/mailtexteditor/
+          (cd build && zip -qr "../mailtexteditor-$V.zip" mailtexteditor)
+          unzip -l "mailtexteditor-$V.zip" | head -5
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.version }}
+          name: v${{ steps.v.outputs.version }}
+          generate_release_notes: true
+          files: mailtexteditor-${{ steps.v.outputs.version }}.zip
+          body: |
+            ## Install
+
+            Download **mailtexteditor-${{ steps.v.outputs.version }}.zip** below, then
+            *Modules → Upload a module* in your PrestaShop back office.
+
+            > Do not use the automatic "Source code" archives: their root folder is named
+            > after the repository, and PrestaShop derives the module class from the folder
+            > name — such an install never loads.

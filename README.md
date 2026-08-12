@@ -90,6 +90,16 @@ the wording you just replaced.
   service whose transformations are never reset, so rendering and generating within one PHP
   process would write template files polluted with the preview's sample data.
 
+## Releasing (maintainers)
+
+Actions tab → **Release** → *Run workflow* → type the new version (e.g. `1.1.0`).
+
+The workflow bumps `mailtexteditor.php` and `config.xml`, commits, tags, lints the PHP,
+builds the installable zip — with `mailtexteditor/` as its root folder — and publishes the
+release with the zip attached. Pushing a `v*` tag by hand builds and publishes too, but then
+the version in the files must already match the tag: the workflow fails on a mismatch rather
+than shipping an inconsistent package.
+
 ## License
 
 **GPL-3.0-or-later** — see [LICENSE](LICENSE).
