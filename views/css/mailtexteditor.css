@@ -1,82 +1,303 @@
 /**
  * mailtexteditor — Copyright (C) 2024-2026 LCM
  * @license GPL-3.0-or-later — see the bundled LICENSE file
+ *
+ * Built on PrestaShop 9's own design tokens (--cdk-*), with literal fallbacks
+ * so the screen still holds together if a future back office renames them.
+ * Nothing here invents a palette: an admin tool that looks like a guest in its
+ * own back office reads as untrustworthy, however pretty it is.
  */
-.mte__theme { float: right; }
-.mte__picker { padding: 15px 20px; border-bottom: 1px solid #e0e0e0; }
-.mte__picker label { margin-right: 10px; font-weight: 600; }
-.mte__head { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px 0; }
-.mte__head h3 { margin: 0; font-family: monospace; }
-.mte__previews a { margin-left: 6px; }
-.mte__note { margin: 15px 20px 0; }
-.mte__block { padding: 15px 20px; }
-.mte__block h4 { border-bottom: 1px solid #e0e0e0; padding-bottom: 8px; }
-.mte__block h4 small { color: #999; font-weight: 400; }
-.mte__string { padding: 12px 0; border-bottom: 1px dashed #e8e8e8; }
-.mte__string:last-child { border-bottom: 0; }
-.mte__source { color: #6b6b6b; font-size: 12px; font-style: italic; margin: 0 0 4px; }
-.mte__domain { background: #fdf3e0; color: #8a6d3b; border-radius: 3px; padding: 1px 6px; margin-left: 6px; font-style: normal; }
-.mte__tokens { font-size: 11px; color: #777; margin: 0 0 6px; }
-.mte__tokens code { background: #f4f4f4; color: #c7254e; }
-.mte__langs { display: flex; gap: 12px; flex-wrap: wrap; }
-.mte__lang { flex: 1 1 260px; min-width: 220px; }
-.mte__lang label { display: block; font-size: 12px; color: #444; margin-bottom: 3px; }
-.mte__flag { background: #def0d8; color: #3c763d; border-radius: 3px; padding: 0 5px; font-size: 10px; margin-left: 4px; }
-.mte__flag--warn { background: #fcf1f2; color: #a94442; }
-.mte__footer { overflow: hidden; }
-.mte__hint { color: #777; font-size: 12px; line-height: 30px; }
-.mte__shared { background: #eef4fb; color: #31708f; border-radius: 3px; padding: 1px 6px; margin-left: 6px; font-style: normal; cursor: help; }
-.mte__howto { background: #f7f9fb; border-left: 3px solid #b89968; padding: 10px 14px; margin: 12px 0 16px; font-size: 12px; color: #555; }
-.mte__howto p { margin: 0 0 6px; }
-.mte__howto ul { margin: 0 0 4px; padding-left: 18px; }
-.mte__howto li { margin-bottom: 2px; }
-.mte__legend { margin-top: 8px !important; }
-.mte__langs--docs .mte__lang { flex: 1 1 30%; min-width: 300px; }
-.mte__doc { font-family: Menlo, Consolas, monospace; font-size: 12px; line-height: 1.7; white-space: pre-wrap; resize: vertical; min-height: 320px; }
-.mte__split { display: flex; gap: 18px; align-items: flex-start; }
+
+.mte {
+  --mte-ink: var(--cdk-primary-800, #1d1d1b);
+  --mte-ink-soft: var(--cdk-primary-600, #5e5e5e);
+  --mte-line: var(--cdk-primary-400, #ddd);
+  --mte-line-soft: var(--cdk-primary-300, #eee);
+  --mte-surface: var(--cdk-primary-200, #f7f7f7);
+  --mte-surface-soft: var(--cdk-primary-100, #fafafa);
+  --mte-accent: var(--cdk-blue-500, #174eef);
+  --mte-accent-soft: var(--cdk-blue-50, #e8edfd);
+  --mte-on: var(--cdk-green-500, #207f4b);
+  --mte-on-soft: var(--cdk-green-50, #eaf8ef);
+  --mte-partial: var(--cdk-yellow-500, #ffa000);
+  --mte-partial-soft: var(--cdk-yellow-50, #fff5e5);
+  --mte-off: var(--cdk-red-500, #ba151a);
+  --mte-off-soft: var(--cdk-red-50, #ffe4e6);
+  --mte-sans: var(--cdk-font-family-primary, "IBM Plex Sans", -apple-system, sans-serif);
+  --mte-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  font-family: var(--mte-sans);
+  color: var(--mte-ink);
+}
+
+.mte .panel-heading { display: flex; align-items: center; gap: .5rem; }
+.mte__theme {
+  margin-left: auto;
+  background: var(--mte-surface);
+  color: var(--mte-ink-soft);
+  border: 1px solid var(--mte-line);
+  border-radius: 2px;
+  font-weight: 400;
+  font-size: .6875rem;
+  letter-spacing: .02em;
+  padding: .125rem .5rem;
+}
+
+/* ---------------------------------------------------------------- toolbar */
+/* Shop-wide state and actions. Kept visually above the editor and separated
+   by a full-width rule: these act on every email, the rest acts on one. */
+.mte__bulk {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  padding: .625rem 1.25rem;
+  background: var(--mte-surface-soft);
+  border-bottom: 1px solid var(--mte-line);
+  font-size: .8125rem;
+}
+.mte__bulk-state { display: flex; align-items: center; gap: .375rem; color: var(--mte-ink-soft); }
+.mte__badge {
+  display: inline-block;
+  border-radius: 2px;
+  padding: .0625rem .4375rem;
+  font-weight: 600;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.mte__badge--on { background: var(--mte-on-soft); color: var(--mte-on); border: 1px solid currentColor; }
+.mte__badge--off { background: var(--mte-off-soft); color: var(--mte-off); border: 1px solid currentColor; }
+.mte__bulk-actions { display: flex; gap: .375rem; }
+.mte__bulk-actions .btn { font-size: .75rem; }
+.mte__bulk-restore { border-color: var(--mte-line); }
+.mte__bulk-restore[disabled] { opacity: .4; cursor: not-allowed; }
+.mte__bulk-snap {
+  margin-left: auto;
+  color: var(--mte-ink-soft);
+  font-size: .75rem;
+  cursor: help;
+  border-bottom: 1px dotted var(--mte-line);
+}
+
+/* ----------------------------------------------------------------- picker */
+.mte__picker {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  flex-wrap: wrap;
+  padding: .875rem 1.25rem;
+  border-bottom: 1px solid var(--mte-line-soft);
+}
+.mte__picker label { margin: 0; font-weight: 600; font-size: .8125rem; }
+.mte__picker select { font-family: var(--mte-mono); font-size: .8125rem; }
+.mte__legend-dots {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  font-size: .75rem;
+  color: var(--mte-ink-soft);
+}
+.mte__legend-dots li { display: flex; align-items: center; gap: .3125rem; }
+/* Three distinct glyphs rather than three colours of the same dot: browsers
+   disagree on styling <option>, and colour alone excludes anyone who cannot
+   tell green from red. */
+.mte__glyph { font-size: .75rem; line-height: 1; }
+.mte__glyph--on { color: var(--mte-on); }
+.mte__glyph--partial { color: #8a6100; }
+.mte__glyph--off { color: var(--mte-off); }
+.mte-opt--off { color: var(--mte-off); }
+.mte-opt--partial { color: #8a6100; }
+.mte-opt--on { color: var(--mte-on); }
+
+/* ------------------------------------------------------------------ head */
+.mte__head { padding: 1.25rem 1.25rem .5rem; }
+.mte__head h3 {
+  margin: 0;
+  font-family: var(--mte-mono);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+/* ---------------------------------------------------------------- switch */
+/* The one destructive control on the screen, so it carries the only tinted
+   surface: silence everywhere else makes this read at a glance. */
+.mte__switch {
+  margin: 0 1.25rem 1rem;
+  padding: .75rem .875rem;
+  border: 1px solid var(--mte-line);
+  border-left: 3px solid var(--mte-line);
+  background: var(--mte-surface-soft);
+  border-radius: 2px;
+}
+.mte__switch--off { border-color: var(--mte-off); border-left-color: var(--mte-off); background: var(--mte-off-soft); }
+.mte__switch-main { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: .875rem; cursor: pointer; }
+.mte__switch-main input { margin: 0; }
+.mte__switch-help { color: var(--mte-ink-soft); font-size: .75rem; margin: .25rem 0 0 1.5rem; }
+.mte__native { margin: .625rem 0 0 1.5rem; padding-top: .5rem; border-top: 1px solid var(--mte-line-soft); font-size: .75rem; }
+.mte__native-title { color: var(--mte-ink); font-weight: 600; }
+.mte__native ul { list-style: none; margin: .375rem 0; padding: 0; }
+.mte__native li { display: flex; align-items: center; gap: .375rem; padding: .0625rem 0; color: var(--mte-ink-soft); }
+.mte__native code { font-family: var(--mte-mono); font-size: .6875rem; background: var(--mte-surface); color: var(--mte-ink); padding: 0 .25rem; }
+.mte__dot { flex: 0 0 auto; width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--mte-on); }
+.mte__dot--off { background: var(--mte-off); }
+.mte__native-warn {
+  color: #8a6100;
+  background: var(--mte-partial-soft);
+  border-left: 2px solid var(--mte-partial);
+  padding: .375rem .5rem;
+  margin: .5rem 0;
+}
+.mte__native-apply { display: flex; align-items: center; gap: .375rem; font-weight: 400; cursor: pointer; margin: 0; }
+.mte__native-apply input { margin: 0; }
+.mte__native-none { margin: .5rem 0 0 1.5rem; font-size: .75rem; color: var(--mte-ink-soft); }
+
+/* ----------------------------------------------------------------- blocks */
+.mte__block { padding: 0 1.25rem 1.25rem; }
+.mte__block h4 {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  margin: 0 0 .75rem;
+  padding-bottom: .375rem;
+  border-bottom: 1px solid var(--mte-line);
+  font-size: .8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.mte__block h4 small { color: var(--mte-ink-soft); font-weight: 400; text-transform: none; letter-spacing: 0; }
+.mte__source { font-family: var(--mte-mono); font-size: .75rem; color: var(--mte-ink-soft); margin: 0 0 .25rem; }
+.mte__tokens { font-size: .6875rem; color: var(--mte-ink-soft); margin: 0 0 .375rem; }
+.mte__tokens code, .mte__howto code {
+  font-family: var(--mte-mono);
+  background: var(--mte-accent-soft);
+  color: var(--mte-accent);
+  padding: 0 .25rem;
+  border-radius: 2px;
+}
+.mte__langs { display: flex; gap: .75rem; flex-wrap: wrap; }
+.mte__lang { flex: 1 1 15rem; min-width: 12rem; }
+.mte__lang label { display: flex; align-items: center; gap: .375rem; font-size: .75rem; font-weight: 400; color: var(--mte-ink-soft); margin-bottom: .25rem; }
+.mte__flag { background: var(--mte-on-soft); color: var(--mte-on); border-radius: 2px; padding: 0 .3125rem; font-size: .625rem; }
+.mte__flag--warn { background: var(--mte-off-soft); color: var(--mte-off); }
+.mte__iso {
+  display: inline-block;
+  min-width: 1.75rem;
+  text-align: center;
+  background: var(--mte-ink);
+  color: #fff;
+  border-radius: 2px;
+  padding: .0625rem 0;
+  font-size: .625rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+/* ------------------------------------------------------------------ howto */
+.mte__howto {
+  background: var(--mte-surface-soft);
+  border: 1px solid var(--mte-line-soft);
+  border-radius: 2px;
+  padding: .625rem .75rem;
+  margin-bottom: .875rem;
+  font-size: .75rem;
+  color: var(--mte-ink-soft);
+}
+.mte__howto p { margin: 0 0 .375rem; }
+.mte__howto ul { margin: 0; padding-left: 1rem; }
+.mte__howto li { margin-bottom: .125rem; }
+.mte__legend { margin-top: .5rem !important; }
+.mte__shared {
+  display: inline-block;
+  font-family: var(--mte-mono);
+  background: transparent;
+  color: #8a6100;
+  border-bottom: 1px solid var(--mte-partial);
+  padding: 0 .125rem;
+  font-size: .6875rem;
+}
+
+/* ------------------------------------------------------- editor + preview */
+/* Two panes of equal weight: writing on the left, checking on the right.
+   The preview sticks so it stays level with whatever line is being edited. */
+.mte__split { display: flex; gap: 1.25rem; align-items: flex-start; }
 .mte__editor { flex: 1 1 50%; min-width: 0; }
-.mte__editor .mte__lang { margin-bottom: 14px; }
-.mte__iso { display: inline-block; background: #5c4a32; color: #fff; border-radius: 3px; padding: 0 6px; margin-right: 6px; font-size: 10px; letter-spacing: .06em; }
-.mte__preview { flex: 1 1 50%; min-width: 0; position: sticky; top: 12px; }
-.mte__preview-bar { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
-.mte__preview-title { font-weight: 600; font-size: 12px; color: #444; }
-.mte__preview-tabs { display: flex; gap: 4px; }
-.mte-preview-tab.is-active { background: #5c4a32; border-color: #5c4a32; color: #fff; }
-.mte__preview-open { margin-left: auto; font-size: 11px; }
-.mte__frame { width: 100%; height: 640px; border: 1px solid #d9d9d9; border-radius: 3px; background: #fff; }
-.mte__preview-hint { font-size: 11px; color: #888; margin: 6px 0 0; }
-@media (max-width: 1200px) { .mte__split { flex-direction: column; } .mte__preview { position: static; width: 100%; } }
-.mte__doc.is-located { border-color: #b89968; box-shadow: 0 0 0 3px rgba(184,153,104,.25); transition: box-shadow .2s ease; }
-.mte__doc::selection { background: #b89968; color: #fff; }
-.mte__frame { cursor: pointer; }
-.mte__switch { margin: 15px 20px 0; padding: 12px 14px; border: 1px solid #e0e0e0; border-radius: 4px; background: #fafafa; }
-.mte__switch--off { border-color: #e0b4b4; background: #fdf6f6; }
-.mte__switch-main { font-size: 14px; cursor: pointer; margin: 0; }
-.mte__switch-main input { margin-right: 8px; }
-.mte__switch-help { color: #777; font-size: 12px; margin: 4px 0 0 22px; }
-.mte__native { margin: 10px 0 0 22px; padding-top: 8px; border-top: 1px dashed #ddd; font-size: 12px; }
-.mte__native-title { color: #555; font-weight: 600; }
-.mte__native ul { list-style: none; margin: 6px 0; padding: 0; }
-.mte__native li { padding: 1px 0; color: #555; }
-.mte__dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5cb85c; margin-right: 6px; }
-.mte__dot--off { background: #c9302c; }
-.mte__native-warn { color: #8a6d3b; background: #fcf8e3; border-radius: 3px; padding: 6px 8px; margin: 6px 0; }
-.mte__native-apply { font-weight: 400; color: #444; cursor: pointer; }
-.mte__native-apply input { margin-right: 6px; }
-.mte__native-none { margin: 8px 0 0 22px; font-size: 12px; color: #888; font-style: italic; }
-.mte__bulk { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 20px; border-bottom: 1px solid #e0e0e0; background: #f6f6f6; font-size: 12px; }
-.mte__bulk-state { color: #555; }
-.mte__badge { display: inline-block; border-radius: 3px; padding: 1px 7px; font-weight: 600; color: #fff; }
-.mte__badge--on { background: #5cb85c; }
-.mte__badge--off { background: #c9302c; }
-.mte__bulk-actions { display: flex; gap: 6px; }
-.mte__bulk-restore { border-color: #b89968; color: #7a6034; }
-.mte__bulk-restore[disabled] { opacity: .45; cursor: not-allowed; }
-.mte__bulk-snap { margin-left: auto; color: #999; font-style: italic; cursor: help; }
-.mte__legend-dots { display: flex; gap: 16px; list-style: none; margin: 8px 0 0; padding: 0; width: 100%; font-size: 12px; color: #666; }
-.mte__legend-dots li { display: flex; align-items: center; gap: 5px; }
-.mte__key { font-size: 13px; line-height: 1; }
-.mte__picker { flex-wrap: wrap; display: flex; align-items: center; gap: 8px; }
-.mte-opt--off { color: #c9302c; }
-.mte-opt--partial { color: #b8860b; }
-.mte-opt--on { color: #2f6f2f; }
+.mte__editor .mte__lang { margin-bottom: .875rem; }
+.mte__doc {
+  font-family: var(--mte-mono);
+  font-size: .75rem;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  resize: vertical;
+  min-height: 15rem;
+  border-radius: 2px;
+  border-color: var(--mte-line);
+  tab-size: 2;
+}
+.mte__doc:focus { border-color: var(--mte-accent); box-shadow: 0 0 0 2px var(--mte-accent-soft); }
+.mte__doc.is-located { border-color: var(--mte-accent); box-shadow: 0 0 0 3px var(--mte-accent-soft); }
+.mte__doc::selection { background: var(--mte-accent); color: #fff; }
+
+.mte__preview { flex: 1 1 50%; min-width: 0; position: sticky; top: .75rem; }
+.mte__preview-bar {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .375rem .5rem;
+  background: var(--mte-surface);
+  border: 1px solid var(--mte-line);
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+.mte__preview-title { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.mte__preview-tabs { display: flex; gap: .25rem; }
+.mte-preview-tab { font-family: var(--mte-mono); font-size: .6875rem; padding: .125rem .5rem; }
+.mte-preview-tab.is-active { background: var(--mte-ink); border-color: var(--mte-ink); color: #fff; }
+.mte__preview-open { margin-left: auto; font-size: .6875rem; color: var(--mte-accent); }
+.mte__frame {
+  width: 100%;
+  height: 40rem;
+  border: 1px solid var(--mte-line);
+  border-radius: 0 0 2px 2px;
+  background: #fff;
+  cursor: pointer;
+  display: block;
+}
+.mte__preview-hint { font-size: .6875rem; color: var(--mte-ink-soft); margin: .375rem 0 0; line-height: 1.5; }
+
+/* ----------------------------------------------------------------- footer */
+.mte__footer { display: flex; align-items: center; gap: 1rem; }
+.mte__hint { color: var(--mte-ink-soft); font-size: .75rem; }
+.mte__footer .btn { margin-left: auto; }
+
+@media (max-width: 1300px) {
+  .mte__split { flex-direction: column; }
+  .mte__preview { position: static; width: 100%; }
+  .mte__frame { height: 30rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mte * { transition: none !important; }
+}
+
+.mte__note { margin: 0 1.25rem 1rem; font-size: .8125rem; }
+.mte__form { display: block; }
+
+.mte__howto summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--mte-ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+.mte__howto summary::-webkit-details-marker { display: none; }
+.mte__howto summary::before { content: "\25BE"; font-size: .625rem; transition: transform .15s; }
+.mte__howto:not([open]) summary::before { transform: rotate(-90deg); }
+.mte__howto:not([open]) summary { margin: 0; }
+.mte__howto[open] summary { margin-bottom: .5rem; }

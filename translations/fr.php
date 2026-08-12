@@ -66,3 +66,4 @@ $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_da411710039b
 $_MODULE['<{mailtexteditor}prestashop>editor_556164a8995561eebc9f5b88900c12b8'] = 'ce mail part';
 $_MODULE['<{mailtexteditor}prestashop>editor_210837eba1d37a03d8bb89904e86cbdd'] = 'il ne part que dans certains cas';
 $_MODULE['<{mailtexteditor}prestashop>editor_621048f02b005a9c38e8521078ab87a4'] = 'il ne part jamais';
+$_MODULE['<{mailtexteditor}prestashop>editor_db61b93c3b468e861f57d4b529dcbfe1'] = 'Comment fonctionne cet éditeur';

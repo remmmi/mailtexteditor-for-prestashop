@@ -20,28 +20,6 @@
     <span class="badge mte__theme">{l s='theme' mod='mailtexteditor'} {$mte_theme|escape:'htmlall':'UTF-8'}</span>
   </div>
 
-  <form method="get" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__picker">
-    <input type="hidden" name="controller" value="AdminMailtexteditor">
-    <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">
-    <label for="mte-template">{l s='Email to edit' mod='mailtexteditor'}</label>
-    <select name="template" id="mte-template" class="fixed-width-xxl" onchange="this.form.submit()">
-      {foreach from=$mte_mails item=mail}
-        <option value="{$mail.template|escape:'htmlall':'UTF-8'}" class="mte-opt--{$mail.status|escape:'htmlall':'UTF-8'}"{if $mail.template == $mte_template} selected="selected"{/if}>
-          {if $mail.status == 'off'}&#128308;{elseif $mail.status == 'partial'}&#128992;{else}&#128994;{/if}
-          {if $mail.internal}{l s='[internal]' mod='mailtexteditor'} {/if}{$mail.template|escape:'htmlall':'UTF-8'}
-          ({$mail.count|intval} {l s='segments' mod='mailtexteditor'}{if $mail.volume} — {$mail.volume|intval} {l s='sent' mod='mailtexteditor'}{/if})
-        </option>
-      {/foreach}
-    </select>
-    <noscript><button type="submit" class="btn btn-default">{l s='Open' mod='mailtexteditor'}</button></noscript>
-
-    <ul class="mte__legend-dots">
-      <li><span class="mte__key">&#128994;</span> {l s='this email goes out' mod='mailtexteditor'}</li>
-      <li><span class="mte__key">&#128992;</span> {l s='it goes out in some cases only' mod='mailtexteditor'}</li>
-      <li><span class="mte__key">&#128308;</span> {l s='it never goes out' mod='mailtexteditor'}</li>
-    </ul>
-  </form>
-
   <form method="post" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__bulk">
     <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">
     <span class="mte__bulk-state">
@@ -73,6 +51,28 @@
       </span>
     {/if}
   </form>
+  <form method="get" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__picker">
+    <input type="hidden" name="controller" value="AdminMailtexteditor">
+    <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">
+    <label for="mte-template">{l s='Email to edit' mod='mailtexteditor'}</label>
+    <select name="template" id="mte-template" class="fixed-width-xxl" onchange="this.form.submit()">
+      {foreach from=$mte_mails item=mail}
+        <option value="{$mail.template|escape:'htmlall':'UTF-8'}" class="mte-opt--{$mail.status|escape:'htmlall':'UTF-8'}"{if $mail.template == $mte_template} selected="selected"{/if}>
+          {if $mail.status == 'off'}&#9675;{elseif $mail.status == 'partial'}&#9680;{else}&#9679;{/if}
+          {if $mail.internal}{l s='[internal]' mod='mailtexteditor'} {/if}{$mail.template|escape:'htmlall':'UTF-8'}
+          ({$mail.count|intval} {l s='segments' mod='mailtexteditor'}{if $mail.volume} — {$mail.volume|intval} {l s='sent' mod='mailtexteditor'}{/if})
+        </option>
+      {/foreach}
+    </select>
+    <noscript><button type="submit" class="btn btn-default">{l s='Open' mod='mailtexteditor'}</button></noscript>
+
+    <ul class="mte__legend-dots">
+      <li><span class="mte__glyph mte__glyph--on">&#9679;</span> {l s='this email goes out' mod='mailtexteditor'}</li>
+      <li><span class="mte__glyph mte__glyph--partial">&#9680;</span> {l s='it goes out in some cases only' mod='mailtexteditor'}</li>
+      <li><span class="mte__glyph mte__glyph--off">&#9675;</span> {l s='it never goes out' mod='mailtexteditor'}</li>
+    </ul>
+  </form>
+
 
   {if $mte_template}
     <form method="post" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__form">
@@ -165,7 +165,8 @@
         <h4>{l s='Message body' mod='mailtexteditor'} <small>{$mte_strings|@count|intval} {l s='segments' mod='mailtexteditor'}</small></h4>
 
         {if $mte_strings}
-          <div class="mte__howto">
+          <details class="mte__howto" open>
+            <summary>{l s='How this editor works' mod='mailtexteditor'}</summary>
             <p>
               {l s='The email reads and edits as one piece. Each line is a segment, preceded by its marker.' mod='mailtexteditor'}
               <code>{$mte_marker|escape:'htmlall':'UTF-8'}1</code>,
@@ -184,7 +185,7 @@
                 {/foreach}
               </p>
             {/if}
-          </div>
+          </details>
 
           <div class="mte__split">
             <div class="mte__editor">

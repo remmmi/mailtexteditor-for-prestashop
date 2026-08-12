@@ -13,6 +13,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Mirror of PrestaShop's own settings for that email (order status `send_email` flags,
   configuration keys), with an explicit warning when they disagree and an opt-in checkbox to
   align them rather than doing it silently.
+- Interface rebuilt on PrestaShop 9's own design tokens (`--cdk-*`): IBM Plex Sans, the
+  back office greys, and its semantic green/amber/red, with literal fallbacks.
 - Status dot on every entry of the email picker: sent, partly sent, never sent.
 - Shop-wide actions: block all, unblock all, and restore the sending state recorded at
   install time — native settings included.
