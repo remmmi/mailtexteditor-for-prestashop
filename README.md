@@ -85,13 +85,11 @@ the wording you just replaced.
 
 ## License
 
-**Apache License 2.0 with the [Commons Clause](https://commonsclause.com/)** — see
-[LICENSE.md](LICENSE.md).
+**GPL-3.0-or-later** — see [LICENSE](LICENSE).
 
-In plain terms: use it, modify it, deploy it on your shop or your clients' shops, including
-commercially. **You may not sell it** — no paid marketplace listing, no reselling it as a
-product. Attribution must be preserved.
+You may use, modify and redistribute this module freely, including in a commercial shop or on
+behalf of clients. If you redistribute it, modified or not, you must do so under the same
+licence and make the source available — which is what keeps it from being turned into someone
+else's paid product.
 
-Note that this makes the project *source available*, not open source in the OSI sense.
-
-Need a commercial licence to redistribute it? Open an issue.
+Copyright © 2024–2026 LCM (Le Coin Montagne). Attribution notices must be preserved.

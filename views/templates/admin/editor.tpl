@@ -1,15 +1,18 @@
 {*
  * mailtexteditor — Transactional email text editor for PrestaShop
  *
- * Copyright (c) 2024-2026 LCM (Le Coin Montagne)
+ * Copyright (C) 2024-2026 LCM (Le Coin Montagne)
  *
- * Licensed under the Apache License, Version 2.0, with the Commons Clause
- * restriction: you may use and modify this software, including commercially,
- * but you may not sell it. See LICENSE.md bundled with this package.
+ * This program is free software: you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation, either version 3 of the License, or (at your option)
+ * any later version. It is distributed WITHOUT ANY WARRANTY; without even the
+ * implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License in the bundled LICENSE file.
  *
  * @author    LCM
- * @copyright Copyright (c) 2024-2026 LCM
- * @license   Apache-2.0 WITH Commons-Clause
+ * @copyright Copyright (C) 2024-2026 LCM
+ * @license   GPL-3.0-or-later
  *}
 <div class="panel mte">
   <div class="panel-heading">

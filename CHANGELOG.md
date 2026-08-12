@@ -22,3 +22,4 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Placeholder guard: a save that drops `{variable}`, `[1]…[/1]` or `%s` is
   refused, naming what went missing.
 - French translation of the interface.
+- Released under GPL-3.0-or-later.

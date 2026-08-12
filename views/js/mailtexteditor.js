@@ -1,6 +1,6 @@
 /**
- * mailtexteditor — Copyright (c) 2024-2026 LCM
- * @license Apache-2.0 WITH Commons-Clause — see LICENSE.md
+ * mailtexteditor — Copyright (C) 2024-2026 LCM
+ * @license GPL-3.0-or-later — see the bundled LICENSE file
  */
 (function () {
     'use strict';
