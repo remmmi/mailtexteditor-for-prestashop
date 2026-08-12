@@ -63,7 +63,7 @@ class AdminMailtexteditorController extends ModuleAdminController
         parent::initContent();
 
         $languages = $this->getEditableLanguages();
-        $mails = $this->catalog->getMails();
+        $mails = $this->withStatuses($this->catalog->getMails());
         $template = $this->resolveTemplate($mails);
 
         if (Tools::getValue('regen')) {
@@ -170,6 +170,27 @@ class AdminMailtexteditorController extends ModuleAdminController
         );
 
         return true;
+    }
+
+    /**
+     * Tags each entry of the picker with its sending status, so the dropdown
+     * shows at a glance which emails still go out.
+     *
+     * @param array<int, array> $mails
+     *
+     * @return array<int, array>
+     */
+    private function withStatuses(array $mails)
+    {
+        $statuses = $this->switch->getStatuses(array_column($mails, 'template'));
+
+        foreach ($mails as $i => $mail) {
+            $mails[$i]['status'] = isset($statuses[$mail['template']])
+                ? $statuses[$mail['template']]
+                : 'on';
+        }
+
+        return $mails;
     }
 
     /**

@@ -53,6 +53,10 @@ rarely one to one:
 - `account` maps to a single key, `PS_CUSTOMER_CREATION_EMAIL`;
 - `order_conf` maps to nothing at all.
 
+The picker itself carries a dot per email, answering *will this go out?* — 🟢 sent,
+🟠 partly sent (some of its order statuses do, others do not), 🔴 never sent. Red covers both
+causes: blocked here, or every native setting that governs it turned off.
+
 A bar at the top carries the shop-wide actions: **Block all**, **Unblock all**, and **Restore
 original state**. The last one hands the shop back the sending state recorded **at install
 time**, before the module touched anything — native settings included. All three ask for

@@ -26,12 +26,18 @@
     <label for="mte-template">{l s='Email to edit' mod='mailtexteditor'}</label>
     <select name="template" id="mte-template" class="fixed-width-xxl" onchange="this.form.submit()">
       {foreach from=$mte_mails item=mail}
-        <option value="{$mail.template|escape:'htmlall':'UTF-8'}"{if $mail.template == $mte_template} selected="selected"{/if}>
+        <option value="{$mail.template|escape:'htmlall':'UTF-8'}" class="mte-opt--{$mail.status|escape:'htmlall':'UTF-8'}"{if $mail.template == $mte_template} selected="selected"{/if}>
+          {if $mail.status == 'off'}&#128308;{elseif $mail.status == 'partial'}&#128992;{else}&#128994;{/if}
           {if $mail.internal}{l s='[internal]' mod='mailtexteditor'} {/if}{$mail.template|escape:'htmlall':'UTF-8'}
           ({$mail.count|intval} {l s='segments' mod='mailtexteditor'}{if $mail.volume} — {$mail.volume|intval} {l s='sent' mod='mailtexteditor'}{/if})
         </option>
       {/foreach}
     </select>
+    <span class="mte__legend-dots">
+      &#128994; {l s='sent' mod='mailtexteditor'} &nbsp;
+      &#128992; {l s='partly sent' mod='mailtexteditor'} &nbsp;
+      &#128308; {l s='never sent' mod='mailtexteditor'}
+    </span>
     <noscript><button type="submit" class="btn btn-default">{l s='Open' mod='mailtexteditor'}</button></noscript>
   </form>
 

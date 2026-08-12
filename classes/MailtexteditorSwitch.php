@@ -292,6 +292,72 @@ class MailtexteditorSwitch
     }
 
     /**
+     * Sending status of many templates at once, for the picker.
+     *
+     * Three values, answering "will this email go out?":
+     *   off     — blocked here, or every native setting that governs it is off
+     *   partial — some of its order statuses send it, others do not
+     *   on      — nothing stops it
+     *
+     * Deliberately one query for the whole list: asking per template turned
+     * into 41 round trips just to draw the dropdown.
+     *
+     * @param array<int, string> $templates
+     *
+     * @return array<string, string>
+     */
+    public function getStatuses(array $templates)
+    {
+        $blocked = $this->getBlocked();
+
+        $flags = [];
+        $rows = Db::getInstance()->executeS(
+            'SELECT sl.`template`, s.`send_email`
+             FROM `' . _DB_PREFIX_ . 'order_state` s
+             INNER JOIN `' . _DB_PREFIX_ . 'order_state_lang` sl
+                ON sl.`id_order_state` = s.`id_order_state`
+               AND sl.`id_lang` = ' . (int) Configuration::get('PS_LANG_DEFAULT') . '
+             WHERE s.`deleted` = 0 AND sl.`template` <> ""'
+        );
+        foreach ((array) $rows as $row) {
+            $flags[$row['template']][] = (bool) $row['send_email'];
+        }
+
+        foreach (self::NATIVE_CONFIG as $template => $keys) {
+            foreach ($keys as $key) {
+                $flags[$template][] = (bool) Configuration::get($key);
+            }
+        }
+
+        $statuses = [];
+        foreach ($templates as $template) {
+            if (in_array($template, $blocked, true)) {
+                $statuses[$template] = 'off';
+
+                continue;
+            }
+
+            $own = isset($flags[$template]) ? $flags[$template] : [];
+            if (!$own) {
+                $statuses[$template] = 'on';
+
+                continue;
+            }
+
+            $active = count(array_filter($own));
+            if ($active === 0) {
+                $statuses[$template] = 'off';
+            } elseif ($active === count($own)) {
+                $statuses[$template] = 'on';
+            } else {
+                $statuses[$template] = 'partial';
+            }
+        }
+
+        return $statuses;
+    }
+
+    /**
      * Order statuses that send this template, with their own send_email flag.
      *
      * @param string $template

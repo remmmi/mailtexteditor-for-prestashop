@@ -73,3 +73,7 @@
 .mte__bulk-restore { border-color: #b89968; color: #7a6034; }
 .mte__bulk-restore[disabled] { opacity: .45; cursor: not-allowed; }
 .mte__bulk-snap { margin-left: auto; color: #999; font-style: italic; cursor: help; }
+.mte__legend-dots { margin-left: 12px; font-size: 11px; color: #777; }
+.mte-opt--off { color: #c9302c; }
+.mte-opt--partial { color: #b8860b; }
+.mte-opt--on { color: #2f6f2f; }
