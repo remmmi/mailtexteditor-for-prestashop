@@ -63,5 +63,6 @@ $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_ee080d5e700d
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_128901a3a710ea40d7d15c3c273d03cf'] = '%d mail(s) débloqué(s).';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_f4fbca61c4014b5c5f578a3d5265c550'] = 'Aucun état d\'origine n\'a été enregistré — rien à rétablir.';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_da411710039b9b27fc0f704f8e83457f'] = 'État d\'origine rétabli : %d réglage(s) PrestaShop remis, plus aucun blocage.';
-$_MODULE['<{mailtexteditor}prestashop>editor_f3c6a386cc4bb6d5af085efc4341613a'] = 'partiellement envoyé';
-$_MODULE['<{mailtexteditor}prestashop>editor_33c0651fa0b913cc3c2896a316bcac3c'] = 'jamais envoyé';
+$_MODULE['<{mailtexteditor}prestashop>editor_556164a8995561eebc9f5b88900c12b8'] = 'ce mail part';
+$_MODULE['<{mailtexteditor}prestashop>editor_210837eba1d37a03d8bb89904e86cbdd'] = 'il ne part que dans certains cas';
+$_MODULE['<{mailtexteditor}prestashop>editor_621048f02b005a9c38e8521078ab87a4'] = 'il ne part jamais';

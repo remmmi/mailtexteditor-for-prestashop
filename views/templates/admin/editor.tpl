@@ -33,12 +33,13 @@
         </option>
       {/foreach}
     </select>
-    <span class="mte__legend-dots">
-      &#128994; {l s='sent' mod='mailtexteditor'} &nbsp;
-      &#128992; {l s='partly sent' mod='mailtexteditor'} &nbsp;
-      &#128308; {l s='never sent' mod='mailtexteditor'}
-    </span>
     <noscript><button type="submit" class="btn btn-default">{l s='Open' mod='mailtexteditor'}</button></noscript>
+
+    <ul class="mte__legend-dots">
+      <li><span class="mte__key">&#128994;</span> {l s='this email goes out' mod='mailtexteditor'}</li>
+      <li><span class="mte__key">&#128992;</span> {l s='it goes out in some cases only' mod='mailtexteditor'}</li>
+      <li><span class="mte__key">&#128308;</span> {l s='it never goes out' mod='mailtexteditor'}</li>
+    </ul>
   </form>
 
   <form method="post" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__bulk">
