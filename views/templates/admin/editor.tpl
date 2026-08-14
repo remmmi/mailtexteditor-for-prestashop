@@ -22,7 +22,7 @@
 
   <form method="post" action="{$mte_base_url|escape:'htmlall':'UTF-8'}" class="mte__bulk">
     <input type="hidden" name="token" value="{$mte_token|escape:'htmlall':'UTF-8'}">
-    <span class="mte__bulk-title">{l s='Sending' mod='mailtexteditor'}</span>
+    <span class="mte__bulk-title">{l s='Sending' mod='mailtexteditor'} <em>{l s='all emails' mod='mailtexteditor'}</em></span>
     <span class="mte__bulk-state" title="{l s='Emails suspended by this module. Others may still be silent because of a PrestaShop setting.' mod='mailtexteditor'}">
       {if $mte_blocked_count > 0}
         <span class="mte__badge mte__badge--off">{$mte_blocked_count|intval}</span>
@@ -36,9 +36,9 @@
               onclick="return confirm('{l s='Block every transactional email? No mail will be sent until you unblock them.' mod='mailtexteditor' js=1}');">
         {l s='Suspend every email' mod='mailtexteditor'}
       </button>
-      <button type="submit" name="mte_bulk" value="unblock_all" class="btn btn-default btn-sm" title="{l s='Lifts only the suspensions set here. An email disabled in PrestaShop itself stays silent.' mod='mailtexteditor'}"
+      <button type="submit" name="mte_bulk" value="unblock_all" class="btn btn-default btn-sm" title="{l s='Lifts the suspensions on all emails at once. One disabled in PrestaShop itself stays silent.' mod='mailtexteditor'}"
               onclick="return confirm('{l s='Unblock every email?' mod='mailtexteditor' js=1}');">
-        {l s='Lift the suspensions' mod='mailtexteditor'}
+        {l s='Lift every suspension' mod='mailtexteditor'}
       </button>
       <button type="submit" name="mte_bulk" value="restore" class="btn btn-default btn-sm mte__bulk-restore" title="{l s='The only action that writes into PrestaShop: order status flags and configuration keys go back to what they were when this module was installed, and every suspension is lifted.' mod='mailtexteditor'}"
               onclick="return confirm('{l s='Restore the sending state recorded when the module was installed? Native settings will be put back and nothing will stay blocked.' mod='mailtexteditor' js=1}');"
@@ -112,7 +112,7 @@
       <div class="mte__switch{if $mte_blocked} mte__switch--off{/if}">
         <label class="mte__switch-main">
           <input type="checkbox" name="mte_blocked" value="1" title="{l s='Stops this one email, whatever triggers it. It works even for emails PrestaShop offers no setting for.' mod='mailtexteditor'}"{if $mte_blocked} checked="checked"{/if}>
-          <strong>{l s='Suspend this email' mod='mailtexteditor'}</strong>
+          <strong>{l s='Suspend this email only' mod='mailtexteditor'}</strong> <code class="mte__switch-target">{$mte_template|escape:'htmlall':'UTF-8'}</code>
         </label>
         <p class="mte__switch-help">
           {l s='Stops it whatever triggers it, without touching any PrestaShop setting. Immediate and reversible.' mod='mailtexteditor'}

@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] — 2026-08-14
+
+### Changed
+
+- Scope stated on the controls themselves: the shop-wide area reads *Sending — all emails*,
+  "Lift the suspensions" became **Lift every suspension**, and the per-email checkbox reads
+  **Suspend this email only**, followed by the template name. Nothing about reach is left to
+  a tooltip.
+
 ## [1.4.0] — 2026-08-14
 
 ### Changed

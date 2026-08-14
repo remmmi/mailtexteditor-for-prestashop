@@ -326,3 +326,5 @@
 .mte button[title], .mte a[title], .mte input[title], .mte label[title] { cursor: pointer; }
 .mte__bulk-title { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--mte-ink); font-size: .75rem; }
 .mte__bulk-note { width: 100%; order: 99; color: var(--mte-ink-soft); font-style: italic; font-size: .6875rem; }
+.mte__bulk-title em { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--mte-ink-soft); }
+.mte__switch-target { font-family: var(--mte-mono); background: var(--mte-surface); border: 1px solid var(--mte-line); border-radius: 2px; padding: 0 .3125rem; font-size: .75rem; }

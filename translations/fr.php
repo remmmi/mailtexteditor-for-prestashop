@@ -87,14 +87,11 @@ $_MODULE['<{mailtexteditor}prestashop>editor_e4b0c2b6d59cb4cf3e169a9886008087'] 
 $_MODULE['<{mailtexteditor}prestashop>editor_4674c59ee354458fcd112d0b80fb6779'] = 'aucune suspension';
 $_MODULE['<{mailtexteditor}prestashop>editor_13a76be4e43407038bf9382fa3fe749d'] = 'suspendu(s) ici, sur';
 $_MODULE['<{mailtexteditor}prestashop>editor_1752bb6be2bcd253414e32f078975b26'] = 'Suspendre tous les envois';
-$_MODULE['<{mailtexteditor}prestashop>editor_60fe7eb990e34e1f2a216a5feb090352'] = 'Lever les suspensions';
 $_MODULE['<{mailtexteditor}prestashop>editor_fa84ec838dd016b4b67a87b0b785bd9f'] = 'Rétablir les réglages d\'installation';
 $_MODULE['<{mailtexteditor}prestashop>editor_832fa7f5a45c66c906d77d0a812c287f'] = 'les deux premières n\'agissent que sur ce module, la troisième écrit aussi dans PrestaShop';
 $_MODULE['<{mailtexteditor}prestashop>editor_e2f967de00c215e102be0bf65633b674'] = 'Suspend tous les mails depuis ce module. Réversible, et ne modifie rien dans PrestaShop.';
-$_MODULE['<{mailtexteditor}prestashop>editor_4b2b58b91eb8efb03cb5ca617eec5a55'] = 'Ne lève que les suspensions posées ici. Un mail désactivé dans PrestaShop lui-même reste muet.';
 $_MODULE['<{mailtexteditor}prestashop>editor_368f43fe2415392335ad1d48d55f914e'] = 'La seule action qui écrit dans PrestaShop : les indicateurs des états de commande et les clés de configuration reviennent à ce qu\'ils étaient à l\'installation du module, et toutes les suspensions sont levées.';
 $_MODULE['<{mailtexteditor}prestashop>editor_3a01ddd26c7f3195e970bffc3aab1c3a'] = 'Mails suspendus par ce module. D\'autres peuvent rester muets à cause d\'un réglage PrestaShop.';
-$_MODULE['<{mailtexteditor}prestashop>editor_7f655a98f780fd98695ba8fa0368f97f'] = 'Suspendre ce mail';
 $_MODULE['<{mailtexteditor}prestashop>editor_ecb5ac5547c5fdeeff5a491df8c3eaae'] = 'L\'arrête quelle qu\'en soit l\'origine, sans toucher à aucun réglage PrestaShop. Immédiat et réversible.';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_f89d5b899eddad1c377ef39edeba6fe0'] = '%d mail(s) suspendu(s). Aucun ne partira tant que la suspension n\'est pas levée.';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_e8eced8d3bccd7a9da1c01e53ebef5b5'] = '%d suspension(s) levée(s) ici. Les mails désactivés dans PrestaShop lui-même ne sont pas concernés.';
@@ -102,3 +99,7 @@ $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_fce672f2e356
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_a7150bfc247b9f9f98ef2d550d93299c'] = 'Aucun réglage d\'installation n\'a été enregistré — rien à rétablir.';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_750d44b79d344dbee178bc8a981517ad'] = 'Mail suspendu.';
 $_MODULE['<{mailtexteditor}prestashop>adminmailtexteditorcontroller_a79cfcff348e965b4da116f8aab55ce7'] = 'Suspension levée pour ce mail.';
+$_MODULE['<{mailtexteditor}prestashop>editor_5d49081d11289ccea84352f974ddec6d'] = 'tous les mails';
+$_MODULE['<{mailtexteditor}prestashop>editor_7bb9ecfa2b0b778588a8627b7e7d25a4'] = 'Lever toutes les suspensions';
+$_MODULE['<{mailtexteditor}prestashop>editor_09698c9ca56149218f73d47915f1883f'] = 'Lève d\'un coup les suspensions de tous les mails. Un mail désactivé dans PrestaShop lui-même reste muet.';
+$_MODULE['<{mailtexteditor}prestashop>editor_01e066d7a48dd1bbb9515f61a0c50d4f'] = 'Suspendre ce seul mail';
