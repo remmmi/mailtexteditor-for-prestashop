@@ -324,3 +324,5 @@
 .mte__files-note { color: var(--mte-ink-soft); font-style: italic; font-size: .6875rem; order: 99; width: 100%; }
 .mte [title] { cursor: help; }
 .mte button[title], .mte a[title], .mte input[title], .mte label[title] { cursor: pointer; }
+.mte__bulk-title { font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--mte-ink); font-size: .75rem; }
+.mte__bulk-note { width: 100%; order: 99; color: var(--mte-ink-soft); font-style: italic; font-size: .6875rem; }

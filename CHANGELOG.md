@@ -4,6 +4,20 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] — 2026-08-14
+
+### Changed
+
+- Actions renamed after what they do and to which scope: **Suspend every email** / **Lift the
+  suspensions** / **Restore install settings**.
+- Two verbs for two mechanisms — this module *suspends*, PrestaShop *disables*. "Unblock all"
+  implied every email would go out again, which is untrue for one disabled in PrestaShop
+  itself: the module never touches those settings.
+- The area is labelled *Sending* and states its scope in place: the first two act on this
+  module only, the third also writes into PrestaShop.
+- Badge reads "no suspension" or "3 suspended here, out of 41" instead of "all sending", a
+  claim the module cannot make.
+
 ## [1.3.0] — 2026-08-12
 
 ### Added

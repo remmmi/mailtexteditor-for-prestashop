@@ -241,8 +241,8 @@ class AdminMailtexteditorController extends ModuleAdminController
             $templates = array_column($this->catalog->getMails(), 'template');
             $n = $this->switch->setAll($templates, $blocked);
             $this->confirmations[] = $blocked
-                ? sprintf($this->l('%d email(s) blocked. No transactional mail will be sent.'), $n)
-                : sprintf($this->l('%d email(s) unblocked.'), $n);
+                ? sprintf($this->l('%d email(s) suspended. None of them will be sent until you lift it.'), $n)
+                : sprintf($this->l('%d suspension(s) lifted here. Emails disabled in PrestaShop itself are unaffected.'), $n);
 
             return true;
         }
@@ -250,12 +250,12 @@ class AdminMailtexteditorController extends ModuleAdminController
         if ($action === 'restore') {
             $restored = $this->switch->restoreSnapshot();
             if ($restored === null) {
-                $this->errors[] = $this->l('No original state was recorded — nothing to restore.');
+                $this->errors[] = $this->l('No install settings were recorded — nothing to restore.');
 
                 return false;
             }
             $this->confirmations[] = sprintf(
-                $this->l('Original state restored: %d native setting(s) put back, nothing blocked any more.'),
+                $this->l('Install settings restored: %d PrestaShop setting(s) put back, and every suspension lifted.'),
                 $restored
             );
 
@@ -277,8 +277,8 @@ class AdminMailtexteditorController extends ModuleAdminController
         if ($blocked !== $was) {
             $this->switch->setBlocked($template, $blocked);
             $this->confirmations[] = $blocked
-                ? $this->l('Sending disabled for this email.')
-                : $this->l('Sending enabled for this email.');
+                ? $this->l('Email suspended.')
+                : $this->l('Suspension lifted for this email.');
         }
 
         if (!Tools::getValue('mte_apply_native')) {
